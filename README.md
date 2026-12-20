@@ -1,44 +1,37 @@
-# vCard - Personal portfolio
+# My Portfolio
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/vcard-personal-portfolio)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/vcard-personal-portfolio?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/vcard-personal-portfolio?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-[![YouTube Video Views](https://img.shields.io/youtube/views/SoxmIlgf2zM?style=social)](https://youtu.be/SoxmIlgf2zM)
+Personal portfolio website of **Subhan Memmedov**, electronics engineering course mentor at TexnoLab, based in Baku, Azerbaijan.
 
-vCard is a fully responsive personal portfolio website, responsive for all devices, built using HTML, CSS, and JavaScript.
+The site is a responsive portfolio built with HTML, CSS, and JavaScript. It presents my background, resume, and electronics projects.
 
-## Demo
+## What is inside
 
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
+- **About, Resume, Portfolio, Blog, and Contact** pages
+- A separate detail page for each project, with images, technology tags, and links
+- An optional 3D model viewer for PCB designs, plus a STEP file download button
+- A layout that works on desktop and mobile
 
-## Prerequisites
+## Built with
 
-Before you begin, ensure you have met the following requirements:
+- HTML
+- CSS
+- JavaScript
+- [model-viewer](https://modelviewer.dev/) for the 3D models
 
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
+## Run it locally
 
-## Installing vCard
+1. Download this repository as a ZIP file and unzip it.
+2. Open the folder in VS Code.
+3. Right-click `index.html` and choose **Open with Live Server**.
 
-To install **vCard**, follow these steps:
-
-Linux and macOS:
-
-```bash
-sudo git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
-
-Windows:
-
-```bash
-git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
+You can also double-click `index.html`, but the 3D models may not load that way.
 
 ## Contact
 
-If you want to contact me you can reach me at [Twitter](https://www.x.com/codewithsadee_).
+Questions, ideas, or a project to work on together? Feel free to reach out.
 
-## License
+[LinkedIn](https://www.linkedin.com/in/subhan-memmedov/) · [Instagram](https://www.instagram.com/sbxn_mv/) · [WhatsApp](https://wa.me/994509859998)
 
-MIT
+## Credits and license
+
+This site is based on the [vCard personal portfolio template](https://github.com/codewithsadee/vcard-personal-portfolio) by codewithsadee, released under the MIT License. See the `LICENSE` file for details.
