@@ -63,7 +63,7 @@
   }
 
   function loadJson(url) {
-    return fetch(url).then(function (response) {
+    return fetch(url, { cache: 'no-store' }).then(function (response) {
       if (!response.ok) {
         throw new Error(url + ' could not be opened (error ' + response.status + ')');
       }
@@ -362,13 +362,14 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(body)
       }).then(function (response) { return response.json(); }).then(function (result) {
-        if (!result.success) { throw new Error(result.message); }
+        if (!result.success) { throw new Error(result.message || 'rejected by the form service'); }
         form.reset();
         status.className = 'form-status ok';
         status.textContent = 'Thank you! Your message was sent.';
-      }).catch(function () {
+      }).catch(function (error) {
         status.className = 'form-status bad';
-        status.textContent = 'The message could not be sent. Please write to ' + profile.email + ' instead.';
+        status.textContent = 'The message could not be sent (' + ((error && error.message) || 'network error') +
+          '). Please write to ' + profile.email + ' instead.';
       }).then(function () { button.disabled = false; });
     });
   }
