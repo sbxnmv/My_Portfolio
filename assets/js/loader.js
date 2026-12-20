@@ -87,7 +87,7 @@
     var contacts = '';
     if (profile.email) {
       contacts += contactItem('mail-outline', 'Email',
-        '<a href="mailto:' + esc(profile.email) + '" class="contact-link">' + esc(profile.email) + '</a>');
+        '<a href="mailto:' + esc(profile.email) + '" class="contact-link">' + esc(profile.email).replace('@', '<wbr>@') + '</a>');
     }
     if (profile.location) {
       contacts += contactItem('location-outline', 'Location', '<address>' + esc(profile.location) + '</address>');
@@ -308,7 +308,7 @@
     var cards = '';
     if (profile.email) {
       cards += contactCard('mail-outline', 'Email',
-        '<a href="mailto:' + esc(profile.email) + '" class="contact-link">' + esc(profile.email) + '</a>');
+        '<a href="mailto:' + esc(profile.email) + '" class="contact-link">' + esc(profile.email).replace('@', '<wbr>@') + '</a>');
     }
     list(profile.socials).forEach(function (item) {
       cards += contactCard(item.icon, item.name,
