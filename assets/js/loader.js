@@ -233,6 +233,9 @@
       if (labels.indexOf(project.categoryLabel) === -1) { labels.push(project.categoryLabel); }
     });
 
+    // "Other" is always in the filter list, even before a project uses it.
+    if (labels.indexOf('Other') === -1) { labels.push('Other'); }
+
     byId('filter-list').innerHTML =
       '<li class="filter-item"><button class="active" data-filter-btn>All</button></li>' +
       labels.map(function (label) {
@@ -245,12 +248,14 @@
         return '<li class="select-item"><button data-select-item>' + esc(label) + '</button></li>';
       }).join('');
 
+    var emptyNote = '<li class="empty-note" id="filter-empty" style="display:none">No projects in this category yet.</li>';
+
     if (!projects.length) {
       byId('project-list').innerHTML = '<li class="empty-note">No projects yet.</li>';
       return;
     }
 
-    byId('project-list').innerHTML = projects.map(function (project) {
+    byId('project-list').innerHTML = emptyNote + projects.map(function (project) {
       return '<li class="project-item active" data-filter-item data-category="' + esc(project.categoryLabel.toLowerCase()) + '">' +
         '<a href="#project/' + esc(project.id) + '">' +
           '<figure class="project-img">' +
@@ -314,7 +319,58 @@
     byId('contact-root').innerHTML =
       '<h3 class="h3 form-title">Get in touch</h3>' +
       (profile.contactIntro ? '<p class="contact-intro">' + esc(profile.contactIntro) + '</p>' : '') +
-      '<ul class="contact-cards">' + cards + '</ul>';
+      '<ul class="contact-cards">' + cards + '</ul>' +
+      messageForm(profile);
+
+    bindForm(profile);
+  }
+
+  // Message form: sent through Web3Forms, which forwards it to your e-mail.
+  function messageForm(profile) {
+    if (!profile.formKey) { return ''; }
+    return '<h3 class="h3 form-title">Send a message</h3>' +
+      '<form class="contact-form" id="contact-form">' +
+        '<input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">' +
+        '<div class="form-row">' +
+          '<input type="text" name="name" placeholder="Your name" required>' +
+          '<input type="email" name="email" placeholder="Your e-mail" required>' +
+        '</div>' +
+        '<textarea name="message" placeholder="Your message" rows="5" required></textarea>' +
+        '<button type="submit" class="form-btn">Send message</button>' +
+        '<p class="form-status" id="form-status" role="status"></p>' +
+      '</form>';
+  }
+
+  function bindForm(profile) {
+    var form = byId('contact-form');
+    if (!form) { return; }
+    var status = byId('form-status');
+    var button = form.querySelector('button');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var body = {
+        access_key: profile.formKey,
+        subject: 'New message from your portfolio',
+        from_name: 'Portfolio website'
+      };
+      new FormData(form).forEach(function (value, key) { body[key] = value; });
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending...';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (response) { return response.json(); }).then(function (result) {
+        if (!result.success) { throw new Error(result.message); }
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = 'Thank you! Your message was sent.';
+      }).catch(function () {
+        status.className = 'form-status bad';
+        status.textContent = 'The message could not be sent. Please write to ' + profile.email + ' instead.';
+      }).then(function () { button.disabled = false; });
+    });
   }
 
 
