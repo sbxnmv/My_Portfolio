@@ -89,3 +89,10 @@
 .form-status.ok{color:#8fd19e}.form-status.bad{color:#f0a08a}
 .hp-field{position:absolute;left:-9999px;opacity:0}
 .contact-cards{margin-bottom:28px}
+
+/* full-size profile photo */
+.avatar-box{cursor:zoom-in}
+.photo-viewer{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.85);cursor:zoom-out}
+.photo-viewer.active{display:grid}
+.photo-viewer img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:8px}
+.photo-close{position:absolute;top:14px;right:20px;font-size:34px;line-height:1;color:#fff;background:none;border:0;cursor:pointer}
