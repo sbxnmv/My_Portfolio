@@ -6,7 +6,7 @@
   "email": "subhanmemmedov68@gmail.com",
 
   "socials": [
-    { "name": "LinkedIn", "icon": "logo-linkedin", "url": "https://www.linkedin.com/in/s%C3%BCbhan-m%C9%99mm%C9%99dov/" },
+    { "name": "LinkedIn", "icon": "logo-linkedin", "url": "https://www.linkedin.com/in/subhan-memmedov/" },
     { "name": "Instagram", "icon": "logo-instagram", "url": "https://www.instagram.com/sbxn_mv/", "label": "@sbxn_mv" },
     { "name": "WhatsApp", "icon": "logo-whatsapp", "url": "https://wa.me/994509859998", "label": "Message me" },
     { "name": "Telegram", "icon": "paper-plane-outline", "url": "https://t.me/sbxn_mv", "label": "@sbxn_mv" },
@@ -49,6 +49,8 @@
       "text": "I took a 6-month electronics engineering course at TexnoLab. After the course I was selected as a mentor, and I now mentor students there."
     }
   ],
+
+  "formKey": "PASTE_YOUR_WEB3FORMS_KEY_HERE",
 
   "contactIntro": "Have a question about electronics, my projects, or mentoring? I am also open to job opportunities, collaboration, and projects. Feel free to reach out."
 }

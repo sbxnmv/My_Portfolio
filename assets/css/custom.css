@@ -73,3 +73,19 @@
   font-size: 14px;
   line-height: 1.6;
 }
+
+/* message form */
+.contact-form{display:grid;gap:12px;max-width:640px}
+.form-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.contact-form input[type=text],.contact-form input[type=email],.contact-form textarea{
+  width:100%;padding:12px 14px;font:inherit;font-size:14px;color:var(--silk,#e9efe6);
+  background:var(--mask,#0e2a22);border:1px solid var(--line,#2a5a47);border-radius:6px}
+.contact-form textarea{resize:vertical}
+.contact-form ::placeholder{color:var(--muted,#9db5a8)}
+.form-btn{justify-self:start;padding:11px 24px;border-radius:6px;font-weight:500;
+  color:#0e2a22;background:var(--gold,#d8a93b)}
+.form-btn:disabled{opacity:.6;cursor:wait}
+.form-status{font-size:14px;min-height:1.4em}
+.form-status.ok{color:#8fd19e}.form-status.bad{color:#f0a08a}
+.hp-field{position:absolute;left:-9999px;opacity:0}
+.contact-cards{margin-bottom:28px}
