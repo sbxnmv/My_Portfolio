@@ -1,0 +1,80 @@
+[
+  {
+    "id": "led-boost-converter",
+    "title": "LED Boost Converter (XL6008E1)",
+    "categoryLabel": "Electronics",
+    "summary": "A boost converter circuit that drives 6 LEDs from a 12 V input.",
+    "description": "I studied the schematic and the PCB of a boost converter built around the XL6008E1. The circuit takes 12 V and powers 6 LEDs. I reviewed the schematic and the PCB, including the output side of the design.",
+    "coverImage": "./assets/images/projects/led-boost-converter.jpg",
+    "images": [],
+    "technologies": ["EasyEDA", "XL6008E1", "Boost converter", "PCB review"],
+    "links": {},
+    "modelUrl": null,
+    "stepFileUrl": null
+  },
+  {
+    "id": "learn-english-with-ai",
+    "title": "LearnEnglishWithAI",
+    "categoryLabel": "Software",
+    "summary": "English and German learning tools that run in the browser.",
+    "description": "A website with English and German learning tools. It runs in the browser and uses Firebase and Gemini.",
+    "coverImage": "./assets/images/projects/learn-english-with-ai.jpg",
+    "images": [],
+    "technologies": ["JavaScript", "HTML", "Firebase", "Gemini"],
+    "links": { "github": "https://github.com/sbxnmv/LearnEnglishWithAI" },
+    "modelUrl": null,
+    "stepFileUrl": null
+  },
+  {
+    "id": "vocabulary-learning-app",
+    "title": "Vocabulary Learning App",
+    "categoryLabel": "Software",
+    "summary": "A desktop app for learning English and German words.",
+    "description": "A desktop app for learning English and German vocabulary. It is written in Python with a tkinter window and uses Firebase.",
+    "coverImage": "./assets/images/projects/vocabulary-learning-app.jpg",
+    "images": [],
+    "technologies": ["Python", "tkinter", "Firebase"],
+    "links": {},
+    "modelUrl": null,
+    "stepFileUrl": null
+  },
+  {
+    "id": "daily-time-tracker",
+    "title": "Daily Time Tracker",
+    "categoryLabel": "Software",
+    "summary": "A desktop app that tracks how I spend my day.",
+    "description": "A personal time-tracking app written in Python with a tkinter window. It keeps its data in a local database and is packaged as an .exe file, so it runs on Windows without installing Python.",
+    "coverImage": "./assets/images/projects/daily-time-tracker.jpg",
+    "images": [],
+    "technologies": ["Python", "tkinter", "Local database", "PyInstaller"],
+    "links": {},
+    "modelUrl": null,
+    "stepFileUrl": null
+  },
+  {
+    "id": "tap-az-scraper",
+    "title": "tap.az Listing Scraper",
+    "categoryLabel": "Software",
+    "summary": "A Python tool that collects listings from tap.az.",
+    "description": "A Python tool that collects listings from tap.az by category. It stores them in a database and exports them to Excel.",
+    "coverImage": "./assets/images/projects/tap-az-scraper.jpg",
+    "images": [],
+    "technologies": ["Python", "Database", "Excel export"],
+    "links": {},
+    "modelUrl": null,
+    "stepFileUrl": null
+  },
+  {
+    "id": "texnolab-mentor-project",
+    "title": "TexnoLab Mentor Project",
+    "categoryLabel": "TexnoLab",
+    "summary": "A project assigned to mentors by the course (in progress).",
+    "description": "I am currently working on a project that TexnoLab assigned to its mentors. More details will be added here when it is finished.",
+    "coverImage": "./assets/images/projects/texnolab-mentor-project.jpg",
+    "images": [],
+    "technologies": ["Electronics"],
+    "links": {},
+    "modelUrl": null,
+    "stepFileUrl": null
+  }
+]

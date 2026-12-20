@@ -1,0 +1,9 @@
+[
+  {
+    "title": "Welcome to my portfolio",
+    "category": "Hello",
+    "date": "2026-12-20",
+    "image": "./assets/images/blogs/welcome.jpg",
+    "text": "This is my first post. Here I will share what I learn about electronics: circuits, PCB design, and small projects."
+  }
+]

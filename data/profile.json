@@ -1,0 +1,54 @@
+{
+  "name": "Subhan Memmedov",
+  "title": "Electronics Mentor @ TexnoLab",
+  "avatar": "./assets/images/avatars/avatar.jpg",
+  "location": "Baku, Azerbaijan",
+  "email": "subhanmemmedov68@gmail.com",
+
+  "socials": [
+    { "name": "LinkedIn", "icon": "logo-linkedin", "url": "https://www.linkedin.com/in/subhan-memmedov/" },
+    { "name": "Instagram", "icon": "logo-instagram", "url": "https://www.instagram.com/sbxn_mv/", "label": "@sbxn_mv" },
+    { "name": "WhatsApp", "icon": "logo-whatsapp", "url": "https://wa.me/994509859998", "label": "Message me" },
+    { "name": "Telegram", "icon": "paper-plane-outline", "url": "https://t.me/sbxn_mv", "label": "@sbxn_mv" },
+    { "name": "GitHub", "icon": "logo-github", "url": "https://github.com/sbxnmv" }
+  ],
+
+  "about": [
+    "I am Subhan Memmedov, an electronics engineering course mentor at TexnoLab in Baku, Azerbaijan. I completed a 6-month electronics engineering course there, with theoretical lessons and practical sessions, and I now mentor other students.",
+    "I like hands-on work: simulating circuits in Falstad, designing them in EasyEDA, and finding out why a circuit does not work. I also build small Python tools. Right now I am learning PCB design, power electronics, and analog circuits."
+  ],
+
+  "doing": [
+    {
+      "icon": "hardware-chip-outline",
+      "title": "Circuit design",
+      "text": "I simulate circuits in Falstad and design them in EasyEDA."
+    },
+    {
+      "icon": "flash-outline",
+      "title": "PCB and power electronics",
+      "text": "I am learning to read schematics and PCBs, for example a boost converter built around the XL6008E1."
+    },
+    {
+      "icon": "code-slash-outline",
+      "title": "Python and web tools",
+      "text": "I build small tools, such as a vocabulary app, a time tracker, and a language learning website."
+    },
+    {
+      "icon": "people-outline",
+      "title": "Mentoring",
+      "text": "I help students at TexnoLab understand electronics."
+    }
+  ],
+
+  "organizations": [
+    {
+      "name": "TexnoLab",
+      "logo": "./assets/images/logos/logo-texnolab.png",
+      "link": "",
+      "text": "I took a 6-month electronics engineering course at TexnoLab. After the course I was selected as a mentor, and I now mentor students there."
+    }
+  ],
+
+  "contactIntro": "Have a question about electronics, my projects, or mentoring? I am also open to job opportunities, collaboration, and projects. Feel free to reach out."
+}

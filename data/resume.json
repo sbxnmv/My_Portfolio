@@ -1,0 +1,76 @@
+{
+  "cvFile": "",
+
+  "education": [
+    {
+      "title": "TexnoLab - Electronics Engineering Course",
+      "period": "Mar 2026 — Sep 2026",
+      "lines": [
+        "6-month course with theoretical lessons and practical sessions",
+        "Certificate of completion expected January 2027"
+      ]
+    },
+    {
+      "title": "Azerbaijan College of Industry and Technology",
+      "period": "2019 — 2022",
+      "lines": [
+        "Information Technology"
+      ]
+    }
+  ],
+
+  "experience": [
+    {
+      "title": "Mentor @ TexnoLab",
+      "period": "Sep 2026 — Present",
+      "lines": [
+        "Selected as a mentor after being recognized as a promising student during the electronics engineering course.",
+        "Mentoring students in electronics engineering.",
+        "Working on a project assigned to mentors by the course."
+      ]
+    },
+    {
+      "title": "IT Specialist @ İnci group of company",
+      "period": "Jun 2024 — Oct 2025",
+      "lines": [
+        "Provided daily technical support for computers, printers, and office equipment.",
+        "Installed, configured, and updated software and operating systems.",
+        "Diagnosed and resolved hardware, software, and network issues.",
+        "Kept office equipment running without interruption."
+      ]
+    },
+    {
+      "title": "Service Owner @ Home Appliances Service",
+      "period": "2024 — 2025",
+      "lines": [
+        "Diagnosed and repaired faults (troubleshooting) in air conditioners, washing machines, boilers, and refrigerators.",
+        "Managed service operations and responded to customer requests promptly."
+      ]
+    }
+  ],
+
+  "skills": [
+    {
+      "title": "Electronics",
+      "items": ["EasyEDA (schematic and PCB)", "Falstad (circuit simulation)", "Circuit troubleshooting"]
+    },
+    {
+      "title": "Programming and data",
+      "items": ["Python", "SQL", "Git / GitHub"]
+    },
+    {
+      "title": "IT",
+      "items": ["Hardware and software troubleshooting", "Operating system installation", "Basic network troubleshooting"]
+    },
+    {
+      "title": "Tools and soft skills",
+      "items": ["Microsoft Office", "Fast typing", "Mentoring and communication", "Analytical thinking", "Problem-solving", "Teamwork and independent work"]
+    }
+  ],
+
+  "languages": [
+    { "name": "English", "level": "B1" },
+    { "name": "Azerbaijani", "level": "Fluent" },
+    { "name": "Turkish", "level": "Fluent" }
+  ]
+}
