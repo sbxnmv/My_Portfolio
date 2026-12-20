@@ -32,6 +32,8 @@
     items.forEach(function (i) { i.classList.toggle('active', key === 'all' || i.dataset.category === key); });
     $$('[data-filter-btn]').forEach(function (b) { b.classList.toggle('active', b.textContent.trim().toLowerCase() === key); });
     selectValue.textContent = label;
+    var note = $('#filter-empty');
+    if (note) { note.style.display = items.some(function (i) { return i.classList.contains('active'); }) ? 'none' : ''; }
   }
   selectBtn.addEventListener('click', function () { selectBtn.classList.toggle('active'); });
   $$('[data-filter-btn],[data-select-item]').forEach(function (b) {
