@@ -1,0 +1,75 @@
+/* Extra styles for the parts of the site that are built from the data files. */
+
+.service-icon-box ion-icon {
+  display: block;
+  font-size: 40px;
+  color: var(--orange-yellow-crayola, #ffdb70);
+}
+
+.skill-groups {
+  display: grid;
+  gap: 20px;
+}
+
+.skill-group-title {
+  color: var(--white-2, #fafafa);
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-tag {
+  background: var(--onyx, #2b2b2c);
+  color: var(--light-gray, #d6d6d6);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.cv-download {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--orange-yellow-crayola, #ffdb70);
+  font-size: 14px;
+}
+
+.contact-intro {
+  color: var(--light-gray, #d6d6d6);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.empty-note {
+  color: var(--light-gray-70, #a0a0a0);
+  font-size: 15px;
+}
+
+.load-error {
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  border: 1px solid #b3541e;
+  border-radius: 12px;
+  background: #2b2b2c;
+  color: #fafafa;
+  font-size: 14px;
+  line-height: 1.6;
+}
