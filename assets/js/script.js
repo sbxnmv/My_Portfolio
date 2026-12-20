@@ -55,6 +55,29 @@
   $('[data-modal-close-btn]').addEventListener('click', toggleModal);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('active')) { toggleModal(); } });
 
+  // profile photo: click to see the full picture
+  var avatar = $('.avatar-box');
+  if (avatar) {
+    avatar.setAttribute('tabindex', '0');
+    avatar.setAttribute('role', 'button');
+    avatar.setAttribute('aria-label', 'View full photo');
+    var viewer = document.createElement('div');
+    viewer.className = 'photo-viewer';
+    viewer.innerHTML = '<button class="photo-close" aria-label="Close">&times;</button><img alt="">';
+    document.body.appendChild(viewer);
+    var closeViewer = function () { viewer.classList.remove('active'); };
+    var openViewer = function () {
+      var img = $('img', viewer);
+      img.src = $('img', avatar).src;
+      img.alt = $('img', avatar).alt;
+      viewer.classList.add('active');
+    };
+    avatar.addEventListener('click', openViewer);
+    avatar.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(); } });
+    viewer.addEventListener('click', closeViewer);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeViewer(); } });
+  }
+
   // project detail page
   function set(id, text) { $('#' + id).textContent = text || ''; }
   function show(id, on) { $('#' + id).style.display = on ? '' : 'none'; }
