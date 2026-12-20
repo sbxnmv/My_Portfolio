@@ -28,7 +28,9 @@ main{max-width:1200px;margin:0 auto;padding:16px 16px 90px;display:flex;flex-dir
 .contact-item{display:flex;align-items:center;gap:12px}
 .icon-box{width:38px;height:38px;border:1px solid var(--gold);border-radius:var(--r);display:grid;place-items:center;color:var(--gold);font-size:18px;flex:none}
 .contact-title{color:var(--muted);font-size:12px}
-.contact-link,address{font-size:13px;font-style:normal;word-break:break-all}
+.contact-link,address{font-size:13px;font-style:normal;overflow-wrap:break-word}
+.contacts-list .contact-link{font-size:12px}
+.contact-info{min-width:0}
 .contact-link:hover{color:var(--gold)}
 .social-list{display:flex;gap:16px;flex-wrap:wrap}
 .social-link{color:var(--muted);font-size:20px}.social-link:hover{color:var(--gold)}
@@ -128,7 +130,7 @@ main{max-width:1200px;margin:0 auto;padding:16px 16px 90px;display:flex;flex-dir
 }
 @media(min-width:1024px){
   main{flex-direction:row;align-items:flex-start;padding-top:30px;gap:24px}
-  .sidebar{position:sticky;top:30px;width:290px;flex:none;max-height:none;padding:28px 22px}
+  .sidebar{position:sticky;top:30px;width:300px;flex:none;max-height:none;padding:28px 18px}
   .sidebar-info{flex-direction:column;text-align:center}
   .avatar-box{width:110px;height:110px}
   .info_more-btn{display:none}
