@@ -170,7 +170,12 @@
     navLinks.forEach(function (b) { b.classList.toggle('active', b.textContent.trim().toLowerCase() === 'portfolio'); });
     set('detail-category', p.categoryLabel); set('detail-title', p.title);
     set('detail-summary', p.summary); set('detail-description', p.description);
-    var hero = $('#detail-hero-img'); hero.src = p.coverImage; hero.alt = p.title;
+    var firstDetailImage = p.images.length ? p.images[0] : null;
+    var firstDetailSrc = typeof firstDetailImage === 'string' ? firstDetailImage : (firstDetailImage && firstDetailImage.src);
+    var firstDetailCaption = typeof firstDetailImage === 'object' && firstDetailImage ? (firstDetailImage.caption || '') : '';
+    var hero = $('#detail-hero-img');
+    hero.src = firstDetailSrc || p.coverImage;
+    hero.alt = firstDetailCaption || p.title;
 
     var box = $('#detail-model');
     show('model-section', !!p.modelUrl);
@@ -183,7 +188,8 @@
     }
 
     var gallery = $('#detail-gallery'); gallery.innerHTML = '';
-    p.images.forEach(function (item) {
+    p.images.forEach(function (item, index) {
+      if (index === 0 && firstDetailSrc) { return; }
       var src = typeof item === 'string' ? item : (item && item.src);
       var caption = typeof item === 'object' && item ? (item.caption || '') : '';
       if (!src) { return; }
