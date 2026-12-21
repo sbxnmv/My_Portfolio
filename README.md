@@ -24,14 +24,21 @@ The site is a responsive portfolio built with HTML, CSS, and JavaScript. It pres
 2. Open the folder in VS Code.
 3. Right-click `index.html` and choose **Open with Live Server**.
 
-You can also double-click `index.html`, but the 3D models may not load that way.
+Double-clicking `index.html` will not work, because the page reads its content from the files in the `data` folder.
+
+## Edit the content
+
+All texts of the site are in the `data` folder:
+
+- `profile.json`: name, photo, About texts, and contact links
+- `resume.json`: education, experience, skills, and languages
+- `projects.json`: the projects in the Portfolio page (add one block for a new project)
+- `blog.json`: the posts in the Blog page (add one block for a new post)
+
+Images go into the `assets/images` folder.
 
 ## Contact
 
 Questions, ideas, or a project to work on together? Feel free to reach out.
 
 [LinkedIn](https://www.linkedin.com/in/subhan-memmedov/) · [Instagram](https://www.instagram.com/sbxn_mv/) · [WhatsApp](https://wa.me/994509859998)
-
-## Credits and license
-
-This site is based on the [vCard personal portfolio template](https://github.com/codewithsadee/vcard-personal-portfolio) by codewithsadee, released under the MIT License. See the `LICENSE` file for details.
