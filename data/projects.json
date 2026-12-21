@@ -26,7 +26,7 @@
     "coverImage": "./assets/images/projects/learnenglish-cover.png",
     "images": [
       {
-        "caption": "WordLearn: Review English and German vocabulary with spaced repetition, audio, dictionary lookup, AI explanations, speaking practice, and word groups.",
+        "caption": "WordLearn: Study English and German vocabulary with spaced-repetition cards, audio, dictionary lookup, AI explanations, speaking practice, and word groups.",
         "src": "./assets/images/projects/learnenglish-wordlearn.png"
       },
       {
