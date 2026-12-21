@@ -96,3 +96,39 @@
 .photo-viewer.active{display:grid}
 .photo-viewer img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:8px}
 .photo-close{position:absolute;top:14px;right:20px;font-size:34px;line-height:1;color:#fff;background:none;border:0;cursor:pointer}
+
+
+/* My Organizations: logo on the left, name and text on the right. */
+
+.testimonials-item .content-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 20px;
+  align-items: center;
+  padding: 20px;
+}
+
+.testimonials-item .testimonials-avatar-box {
+  position: static;
+  transform: none;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.testimonials-item .testimonials-avatar-box img {
+  display: block;
+  width: 64px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.testimonials-item .testimonials-item-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 6px;
+}
+
+.testimonials-item .testimonials-text {
+  grid-column: 2;
+  grid-row: 2;
+}
