@@ -17,7 +17,7 @@
     "title": "LearnEnglishWithAI",
     "categoryLabel": "Software",
     "summary": "English and German learning tools that run in the browser.",
-    "description": "A website with English and German learning tools. It runs in the browser and uses Firebase and Gemini.",
+    "description": "A browser-based English and German learning suite built with Firebase and the Gemini API, combining Anki-style spaced repetition flashcards (WordLearn), a synced podcast transcript reader (Spotify Reader), and an AI group chat simulator (Writing Practice).",
     "coverImage": "./assets/images/projects/learn-english-with-ai.jpg",
     "images": [],
     "technologies": ["JavaScript", "HTML", "Firebase", "Gemini"],
