@@ -7,7 +7,12 @@
     "description": "I studied the schematic and the PCB of a boost converter built around the XL6008E1. The circuit takes 12 V and powers 6 LEDs. I reviewed the schematic and the PCB, including the output side of the design.",
     "coverImage": "./assets/images/projects/led-boost-converter.jpg",
     "images": [],
-    "technologies": ["EasyEDA", "XL6008E1", "Boost converter", "PCB review"],
+    "technologies": [
+      "EasyEDA",
+      "XL6008E1",
+      "Boost converter",
+      "PCB review"
+    ],
     "links": {},
     "modelUrl": null,
     "stepFileUrl": null
@@ -21,20 +26,35 @@
     "coverImage": "./assets/images/projects/learn-english-with-ai.png",
     "images": [
       {
-        "src": "./assets/images/projects/wordlearn.png",
-        "caption": "WordLearn: Anki-style spaced repetition flashcards with German article quizzes, speech recognition, and AI explanations."
+        "caption": "WordLearn: Review English and German vocabulary with spaced repetition, audio, dictionary lookup, AI explanations, speaking practice, and word groups.",
+        "src": "./assets/images/projects/learnenglish-wordlearn.png"
       },
       {
-        "src": "./assets/images/projects/spotify-reader.png",
-        "caption": "Spotify Reader: Syncs audio with timestamped transcripts, allowing tap-to-translate and saving words directly to Firebase."
+        "caption": "Spotify Reader: Start an AI transcript for a podcast or audio file and follow its progress while the audio is prepared.",
+        "src": "./assets/images/projects/learnenglish-spotify-transcribing.png"
       },
       {
-        "src": "./assets/images/projects/writing-practice.png",
-        "caption": "Writing Practice: AI group chat simulator and private DMs that weave your vocabulary into casual conversations."
+        "caption": "Spotify Reader: Read a timestamped transcript synced with the audio, select words, and use playback controls to repeat or jump through the episode.",
+        "src": "./assets/images/projects/learnenglish-spotify-transcript.png"
+      },
+      {
+        "caption": "Writing Practice: Configure the Gemini model, conversation topic, vocabulary group, and answer length; download chats or change the theme.",
+        "src": "./assets/images/projects/learnenglish-writing-settings.png"
+      },
+      {
+        "caption": "Writing Practice: Chat with five AI friends in English and receive friendly corrections and suggestions as the group conversation continues.",
+        "src": "./assets/images/projects/learnenglish-writing-chat.png"
       }
     ],
-    "technologies": ["JavaScript", "HTML", "Firebase", "Gemini"],
-    "links": { "github": "https://github.com/sbxnmv/LearnEnglishWithAI" },
+    "technologies": [
+      "JavaScript",
+      "HTML",
+      "Firebase",
+      "Gemini"
+    ],
+    "links": {
+      "github": "https://github.com/sbxnmv/LearnEnglishWithAI"
+    },
     "modelUrl": null,
     "stepFileUrl": null
   },
@@ -46,7 +66,11 @@
     "description": "A desktop app for learning English and German vocabulary. It is written in Python with a tkinter window and uses Firebase.",
     "coverImage": "./assets/images/projects/vocabulary-learning-app.jpg",
     "images": [],
-    "technologies": ["Python", "tkinter", "Firebase"],
+    "technologies": [
+      "Python",
+      "tkinter",
+      "Firebase"
+    ],
     "links": {},
     "modelUrl": null,
     "stepFileUrl": null
@@ -59,7 +83,12 @@
     "description": "A personal time-tracking app written in Python with a tkinter window. It keeps its data in a local database and is packaged as an .exe file, so it runs on Windows without installing Python.",
     "coverImage": "./assets/images/projects/daily-time-tracker.jpg",
     "images": [],
-    "technologies": ["Python", "tkinter", "Local database", "PyInstaller"],
+    "technologies": [
+      "Python",
+      "tkinter",
+      "Local database",
+      "PyInstaller"
+    ],
     "links": {},
     "modelUrl": null,
     "stepFileUrl": null
@@ -72,7 +101,11 @@
     "description": "A Python tool that collects listings from tap.az by category. It stores them in a database and exports them to Excel.",
     "coverImage": "./assets/images/projects/tap-az-scraper.jpg",
     "images": [],
-    "technologies": ["Python", "Database", "Excel export"],
+    "technologies": [
+      "Python",
+      "Database",
+      "Excel export"
+    ],
     "links": {},
     "modelUrl": null,
     "stepFileUrl": null
@@ -85,7 +118,9 @@
     "description": "I am currently working on a project that TexnoLab assigned to its mentors. More details will be added here when it is finished.",
     "coverImage": "./assets/images/projects/texnolab-mentor-project.jpg",
     "images": [],
-    "technologies": ["Electronics"],
+    "technologies": [
+      "Electronics"
+    ],
     "links": {},
     "modelUrl": null,
     "stepFileUrl": null
