@@ -159,4 +159,3 @@
   window.addEventListener('hashchange', route);
   route();
 })();
-```[cite: 12]
