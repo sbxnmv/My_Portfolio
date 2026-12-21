@@ -1,5 +1,7 @@
 # My Portfolio
 
+**[Visit Live Portfolio](https://sbxnmv.github.io/My_Portfolio/)**
+
 Personal portfolio website of **Subhan Memmedov**, electronics engineering course mentor at TexnoLab, based in Baku, Azerbaijan.
 
 The site is a responsive portfolio built with HTML, CSS, and JavaScript. It presents my background, resume, and electronics projects.
@@ -41,4 +43,4 @@ Images go into the `assets/images` folder.
 
 Questions, ideas, or a project to work on together? Feel free to reach out.
 
-[LinkedIn](https://www.linkedin.com/in/subhan-memmedov/) · [Instagram](https://www.instagram.com/sbxn_mv/) · [WhatsApp](https://wa.me/994509859998)
+[Portfolio](https://sbxnmv.github.io/My_Portfolio/) · [LinkedIn](https://www.linkedin.com/in/subhan-memmedov/) · [Instagram](https://www.instagram.com/sbxn_mv/) · [WhatsApp](https://wa.me/994509859998)
