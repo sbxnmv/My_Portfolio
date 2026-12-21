@@ -145,4 +145,17 @@
   object-fit: contain;
   background: var(--mask);
 }
+
+/* Gallery items with optional captions */
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gallery-caption {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
 ```[cite: 18]
