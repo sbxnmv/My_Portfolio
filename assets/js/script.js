@@ -102,7 +102,29 @@
     }
 
     var gallery = $('#detail-gallery'); gallery.innerHTML = '';
-    p.images.forEach(function (src) { var i = document.createElement('img'); i.src = src; i.alt = p.title; i.loading = 'lazy'; gallery.appendChild(i); });
+    p.images.forEach(function (item) {
+      var src = typeof item === 'string' ? item : (item && item.src);
+      var caption = typeof item === 'object' && item ? (item.caption || '') : '';
+      if (!src) { return; }
+
+      var figure = document.createElement('figure');
+      figure.className = 'gallery-item';
+
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = caption || p.title;
+      img.loading = 'lazy';
+      figure.appendChild(img);
+
+      if (caption) {
+        var cap = document.createElement('figcaption');
+        cap.className = 'gallery-caption';
+        cap.textContent = caption;
+        figure.appendChild(cap);
+      }
+
+      gallery.appendChild(figure);
+    });
     show('gallery-section', p.images.length > 0);
 
     var tech = $('#detail-technologies'); tech.innerHTML = '';
@@ -137,3 +159,4 @@
   window.addEventListener('hashchange', route);
   route();
 })();
+```[cite: 12]
