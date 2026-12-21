@@ -271,3 +271,21 @@ body.gallery-lightbox-open {
     padding: 14px;
   }
 }
+/* Keep project card covers fully visible inside equal-sized frames. */
+.project-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mask);
+}
+
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--mask);
+}
+
+.project-item a:hover .project-img img {
+  transform: none;
+}

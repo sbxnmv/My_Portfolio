@@ -23,7 +23,7 @@
     "categoryLabel": "Software",
     "summary": "English and German learning tools that run in the browser.",
     "description": "A browser-based English and German learning suite built with Firebase and the Gemini API, combining Anki-style spaced repetition flashcards (WordLearn), a synced podcast transcript reader (Spotify Reader), and an AI group chat simulator (Writing Practice).",
-    "coverImage": "./assets/images/projects/learn-english-with-ai.png",
+    "coverImage": "./assets/images/projects/learnenglish-cover.png",
     "images": [
       {
         "caption": "WordLearn: Review English and German vocabulary with spaced repetition, audio, dictionary lookup, AI explanations, speaking practice, and word groups.",
