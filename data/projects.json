@@ -79,15 +79,16 @@
     "id": "daily-time-tracker",
     "title": "Daily Time Tracker",
     "categoryLabel": "Software",
-    "summary": "A desktop app that tracks how I spend my day.",
-    "description": "A personal time-tracking app written in Python with a tkinter window. It keeps its data in a local database and is packaged as an .exe file, so it runs on Windows without installing Python.",
-    "coverImage": "./assets/images/projects/daily-time-tracker.jpg",
+    "summary": "A Windows desktop app for planning study sessions, tracking tasks, and reviewing daily and weekly progress.",
+    "description": "Built with Python, Tkinter, and SQLite, the app tracks time spent on Electronics, English, German, and other tasks. It includes live timers, Pomodoro sessions, automatic idle-time tracking, daily and weekly goals, scheduled reminders, and custom subtasks. Its statistics cover time spent, breaks, interruptions, and progress toward goals. A separate English and German study-plan tab tracks page progress and saves preparation links.",
+    "coverImage": "./assets/images/placeholder.svg",
     "images": [],
     "technologies": [
       "Python",
-      "tkinter",
-      "Local database",
-      "PyInstaller"
+      "Tkinter",
+      "SQLite",
+      "PyInstaller",
+      "Windows API"
     ],
     "links": {},
     "modelUrl": null,
