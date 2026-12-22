@@ -50,22 +50,10 @@
   ],
 
   "skills": [
-    {
-      "title": "Electronics",
-      "items": ["EasyEDA (schematic and PCB)", "Falstad (circuit simulation)", "Circuit troubleshooting"]
-    },
-    {
-      "title": "Programming and data",
-      "items": ["Python", "SQL", "Git / GitHub"]
-    },
-    {
-      "title": "IT",
-      "items": ["Hardware and software troubleshooting", "Operating system installation", "Basic network troubleshooting"]
-    },
-    {
-      "title": "Tools and soft skills",
-      "items": ["Microsoft Office", "Fast typing", "Mentoring and communication", "Analytical thinking", "Problem-solving", "Teamwork and independent work"]
-    }
+    {"title": "Electronics", "items": ["EasyEDA", "PCB Design", "Falstad Simulation", "Circuit Troubleshooting"]},
+    {"title": "Programming", "items": ["Python", "SQL", "Git / GitHub"]},
+    {"title": "IT Support", "items": ["Hardware & Software Support", "OS Installation", "Network Basics"]},
+    {"title": "Professional", "items": ["Mentoring", "Problem Solving", "Teamwork", "Microsoft Office"]}
   ],
 
   "languages": [

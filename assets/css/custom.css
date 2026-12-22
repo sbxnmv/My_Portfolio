@@ -191,3 +191,28 @@ a.org-card:hover .org-open { color: var(--gold); }
 @media (max-width: 390px) {
   .project-gallery-grid { grid-template-columns: 1fr; }
 }
+
+/* Sidebar: everything centered */
+.sidebar .contacts-list { gap: 18px; }
+.sidebar .contact-item { flex-direction: column; gap: 6px; text-align: center; }
+.sidebar .contact-info { width: 100%; }
+.sidebar .contact-title { display: block; margin-bottom: 2px; }
+.sidebar .contact-link, .sidebar address { font-size: 13px; overflow-wrap: anywhere; }
+.sidebar .social-list { justify-content: center; align-items: center; gap: 10px; }
+.sidebar .social-link { display: grid; place-items: center; width: 38px; height: 38px;
+  border: 1px solid var(--line); border-radius: 50%; font-size: 19px; transition: color .2s, border-color .2s, transform .2s; }
+.sidebar .social-link:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+/* What I do: colored icon on the left of each card */
+.service-item { align-items: flex-start; gap: 18px; padding: 22px; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+.service-icon-box { flex: none; width: 44px; }
+.service-icon-box img { width: 44px; height: 44px; }
+.service-item-title { margin-bottom: 6px; }
+
+/* My Skills: one tidy box per group, two per row */
+.content-card.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px; padding: 0; background: none; border: 0; }
+.skill-groups .skill-group { padding: 18px; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; }
+.skill-groups .skill-group-title { color: var(--gold); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.skill-groups .skill-tag { padding: 4px 10px; font-size: 12.5px; border-radius: 20px; }

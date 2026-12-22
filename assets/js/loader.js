@@ -89,6 +89,13 @@
       contacts += contactItem('mail-outline', 'Email',
         '<a href="mailto:' + esc(profile.email) + '" class="contact-link">' + esc(profile.email).replace('@', '<wbr>@') + '</a>');
     }
+    if (profile.birthDate) {
+      // age is calculated from the birth date, so it updates itself every year
+      var born = profile.birthDate.split('-').map(Number), now = new Date();
+      var age = now.getFullYear() - born[0];
+      if (now.getMonth() + 1 < born[1] || (now.getMonth() + 1 === born[1] && now.getDate() < born[2])) { age--; }
+      contacts += contactItem('calendar-outline', 'Age', '<address>' + age + '</address>');
+    }
     if (profile.location) {
       contacts += contactItem('location-outline', 'Location', '<address>' + esc(profile.location) + '</address>');
     }
@@ -129,7 +136,9 @@
     var doing = list(profile.doing);
     byId('service-list').innerHTML = doing.map(function (item) {
       return '<li class="service-item">' +
-        '<div class="service-icon-box"><ion-icon name="' + esc(item.icon) + '"></ion-icon></div>' +
+        '<div class="service-icon-box">' + (item.image
+          ? '<img src="' + esc(item.image) + '" alt="" width="44" height="44">'
+          : '<ion-icon name="' + esc(item.icon) + '"></ion-icon>') + '</div>' +
         '<div class="service-content-box">' +
           '<h4 class="h4 service-item-title">' + esc(item.title) + '</h4>' +
           '<p class="service-item-text">' + esc(item.text) + '</p>' +
