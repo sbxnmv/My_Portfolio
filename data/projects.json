@@ -23,27 +23,19 @@
     "categoryLabel": "Software",
     "summary": "English and German learning tools that run in the browser.",
     "description": "A browser-based English and German learning suite built with Firebase and the Gemini API, combining Anki-style spaced repetition flashcards (WordLearn), a synced podcast transcript reader (Spotify Reader), and an AI group chat simulator (Writing Practice).",
-    "coverImage": "./assets/images/projects/learnenglish-cover.png",
+    "coverImage": "./assets/images/projects/learn-english-with-ai.png",
     "images": [
       {
-        "caption": "WordLearn: Study English and German vocabulary with spaced-repetition cards, audio, dictionary lookup, AI explanations, speaking practice, and word groups.",
-        "src": "./assets/images/projects/learnenglish-wordlearn.png"
+        "src": "./assets/images/projects/wordlearn.png",
+        "caption": "WordLearn: Anki-style spaced repetition flashcards with German article quizzes, speech recognition, and AI explanations."
       },
       {
-        "caption": "Spotify Reader: Start an AI transcript for a podcast or audio file and follow its progress while the audio is prepared.",
-        "src": "./assets/images/projects/learnenglish-spotify-transcribing.png"
+        "src": "./assets/images/projects/spotify-reader.png",
+        "caption": "Spotify Reader: Syncs audio with timestamped transcripts, allowing tap-to-translate and saving words directly to Firebase."
       },
       {
-        "caption": "Spotify Reader: Read a timestamped transcript synced with the audio, select words, and use playback controls to repeat or jump through the episode.",
-        "src": "./assets/images/projects/learnenglish-spotify-transcript.png"
-      },
-      {
-        "caption": "Writing Practice: Configure the Gemini model, conversation topic, vocabulary group, and answer length; download chats or change the theme.",
-        "src": "./assets/images/projects/learnenglish-writing-settings.png"
-      },
-      {
-        "caption": "Writing Practice: Chat with five AI friends in English and receive friendly corrections and suggestions as the group conversation continues.",
-        "src": "./assets/images/projects/learnenglish-writing-chat.png"
+        "src": "./assets/images/projects/writing-practice.png",
+        "caption": "Writing Practice: AI group chat simulator and private DMs that weave your vocabulary into casual conversations."
       }
     ],
     "technologies": [
@@ -79,16 +71,36 @@
     "id": "daily-time-tracker",
     "title": "Daily Time Tracker",
     "categoryLabel": "Software",
-    "summary": "A Windows desktop app for planning study sessions, tracking tasks, and reviewing daily and weekly progress.",
-    "description": "Built with Python, Tkinter, and SQLite, the app tracks time spent on Electronics, English, German, and other tasks. It includes live timers, Pomodoro sessions, automatic idle-time tracking, daily and weekly goals, scheduled reminders, and custom subtasks. Its statistics cover time spent, breaks, interruptions, and progress toward goals. A separate English and German study-plan tab tracks page progress and saves preparation links.",
-    "coverImage": "./assets/images/placeholder.svg",
-    "images": [],
+    "summary": "A desktop time tracker for organizing daily focus, tasks, and weekly progress.",
+    "description": "FocusFlow is a Python desktop app built with Tkinter. Track time across configurable focus areas and subtasks, add manual time, and manage one-off or recurring reminders. Today shows activity goals and progress; Week summarizes tracked time by day; Stats breaks time down by subtask and pause reason. Settings let you define focus areas, daily goals, subtasks, pause reasons, fixed commitments, free-time tracking, idle-pause detection, and focus/break durations. Session and task data are stored locally in SQLite, while app preferences are saved in settings.json.",
+    "coverImage": "./assets/images/projects/daily-time-tracker-logo.jpeg",
+    "images": [
+      {
+        "src": "./assets/images/projects/daily-time-tracker-today.png",
+        "caption": "Today: start or manually add time for focus areas and other activities, then follow progress toward daily goals."
+      },
+      {
+        "src": "./assets/images/projects/daily-time-tracker-tasks.png",
+        "caption": "Tasks and reminders: add tasks and choose when they are due."
+      },
+      {
+        "src": "./assets/images/projects/daily-time-tracker-week.png",
+        "caption": "Week: compare daily Work, Study, Exercise, total tracked time, and free time."
+      },
+      {
+        "src": "./assets/images/projects/daily-time-tracker-stats.png",
+        "caption": "Stats: choose a reporting period and review time by subtask and time lost to pauses."
+      },
+      {
+        "src": "./assets/images/projects/daily-time-tracker-settings.png",
+        "caption": "Settings: customize focus areas, goals, subtasks, pause reasons, commitments, idle detection, and focus/break lengths."
+      }
+    ],
     "technologies": [
       "Python",
       "Tkinter",
       "SQLite",
-      "PyInstaller",
-      "Windows API"
+      "JSON"
     ],
     "links": {},
     "modelUrl": null,
