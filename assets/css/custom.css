@@ -158,3 +158,21 @@
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* Project covers keep their full image visible. Detail images use the same fit and can be enlarged. */
+.project-img { aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; background: var(--mask, #0e2a22); }
+.project-img img { width: 100%; height: 100%; object-fit: contain; transition: none; }
+.project-item a:hover .project-img img { transform: none; }
+.project-detail-hero img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; cursor: zoom-in; }
+.project-gallery-grid { align-items: start; }
+.project-gallery-grid img { display: block; width: 100%; max-height: 420px; object-fit: contain; cursor: zoom-in; }
+.project-photo-viewer { position: fixed; inset: 0; z-index: 9999; display: none; padding: 28px; background: rgba(0,0,0,.92); overflow: auto; }
+.project-photo-viewer.active { display: grid; place-items: center; }
+.project-photo-stage { display: grid; justify-items: center; gap: 10px; margin: auto; }
+.project-photo-stage img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; object-fit: contain; cursor: zoom-in; }
+.project-photo-stage p { color: #fff; font-size: 13px; }
+.project-photo-viewer.zoomed { display: block; }
+.project-photo-viewer.zoomed .project-photo-stage { display: block; width: max-content; max-width: none; }
+.project-photo-viewer.zoomed .project-photo-stage img { max-width: none; max-height: none; cursor: zoom-out; }
+.project-photo-viewer.zoomed .project-photo-stage p { position: fixed; left: 14px; bottom: 8px; }
+.project-photo-close { position: fixed; z-index: 1; top: 10px; right: 16px; color: #fff; background: rgba(0,0,0,.45); border: 0; font-size: 36px; line-height: 1; cursor: pointer; }

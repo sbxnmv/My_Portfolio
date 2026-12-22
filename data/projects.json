@@ -5,7 +5,7 @@
     "categoryLabel": "Electronics",
     "summary": "A boost converter circuit that drives 6 LEDs from a 12 V input.",
     "description": "I studied the schematic and the PCB of a boost converter built around the XL6008E1. The circuit takes 12 V and powers 6 LEDs. I reviewed the schematic and the PCB, including the output side of the design.",
-    "coverImage": "./assets/images/projects/led-boost-converter.jpg",
+    "coverImage": "./assets/images/placeholder.svg",
     "images": [],
     "technologies": [
       "EasyEDA",
@@ -26,16 +26,24 @@
     "coverImage": "./assets/images/projects/learn-english-with-ai.png",
     "images": [
       {
-        "src": "./assets/images/projects/wordlearn.png",
-        "caption": "WordLearn: Anki-style spaced repetition flashcards with German article quizzes, speech recognition, and AI explanations."
+        "src": "./assets/images/projects/learnenglish-wordlearn.png",
+        "caption": "WordLearn: review English and German vocabulary with spaced repetition and word practice tools."
       },
       {
-        "src": "./assets/images/projects/spotify-reader.png",
-        "caption": "Spotify Reader: Syncs audio with timestamped transcripts, allowing tap-to-translate and saving words directly to Firebase."
+        "src": "./assets/images/projects/learnenglish-spotify-transcribing.png",
+        "caption": "Spotify Reader: watch transcription progress while an audio episode is being prepared."
       },
       {
-        "src": "./assets/images/projects/writing-practice.png",
-        "caption": "Writing Practice: AI group chat simulator and private DMs that weave your vocabulary into casual conversations."
+        "src": "./assets/images/projects/learnenglish-spotify-transcript.png",
+        "caption": "Spotify Reader: follow a timestamped transcript with playback, repeat, and skip controls."
+      },
+      {
+        "src": "./assets/images/projects/learnenglish-writing-settings.png",
+        "caption": "Writing Practice: set the AI model, conversation topic, vocabulary group, and answer length."
+      },
+      {
+        "src": "./assets/images/projects/learnenglish-writing-chat.png",
+        "caption": "Writing Practice: chat with AI friends and get English corrections during the conversation."
       }
     ],
     "technologies": [
@@ -56,7 +64,7 @@
     "categoryLabel": "Software",
     "summary": "A desktop app for learning English and German words.",
     "description": "A desktop app for learning English and German vocabulary. It is written in Python with a tkinter window and uses Firebase.",
-    "coverImage": "./assets/images/projects/vocabulary-learning-app.jpg",
+    "coverImage": "./assets/images/placeholder.svg",
     "images": [],
     "technologies": [
       "Python",
@@ -112,7 +120,7 @@
     "categoryLabel": "Software",
     "summary": "A Python tool that collects listings from tap.az.",
     "description": "A Python tool that collects listings from tap.az by category. It stores them in a database and exports them to Excel.",
-    "coverImage": "./assets/images/projects/tap-az-scraper.jpg",
+    "coverImage": "./assets/images/placeholder.svg",
     "images": [],
     "technologies": [
       "Python",
@@ -129,7 +137,7 @@
     "categoryLabel": "Electronics",
     "summary": "A project assigned to mentors by the course (in progress).",
     "description": "I am currently working on a project that TexnoLab assigned to its mentors. More details will be added here when it is finished.",
-    "coverImage": "./assets/images/projects/texnolab-mentor-project.jpg",
+    "coverImage": "./assets/images/placeholder.svg",
     "images": [],
     "technologies": [
       "Electronics"

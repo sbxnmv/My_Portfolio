@@ -78,6 +78,30 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeViewer(); } });
   }
 
+  // project images: click to open a full-size viewer; click the image again to zoom to its natural size.
+  var projectViewer = document.createElement('div');
+  projectViewer.className = 'project-photo-viewer';
+  projectViewer.setAttribute('aria-hidden', 'true');
+  projectViewer.innerHTML = '<button type="button" class="project-photo-close" aria-label="Close image">&times;</button><div class="project-photo-stage"><img alt=""><p>Click the image to zoom in or out</p></div>';
+  document.body.appendChild(projectViewer);
+  var projectViewerImage = $('.project-photo-stage img', projectViewer);
+  function closeProjectViewer() {
+    projectViewer.classList.remove('active', 'zoomed');
+    projectViewer.setAttribute('aria-hidden', 'true');
+    projectViewerImage.removeAttribute('src');
+  }
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (target === projectViewer || target.closest('.project-photo-close')) { closeProjectViewer(); return; }
+    if (target === projectViewerImage) { projectViewer.classList.toggle('zoomed'); return; }
+    var image = target.closest('.project-detail-hero img, .project-gallery-grid img');
+    if (!image) { return; }
+    projectViewerImage.src = image.currentSrc || image.src;
+    projectViewerImage.alt = image.alt || 'Project image';
+    projectViewer.classList.add('active');
+    projectViewer.setAttribute('aria-hidden', 'false');
+  });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { closeProjectViewer(); } });
   // project detail page
   function set(id, text) { $('#' + id).textContent = text || ''; }
   function show(id, on) { $('#' + id).style.display = on ? '' : 'none'; }
@@ -90,9 +114,11 @@
     set('detail-category', p.categoryLabel); set('detail-title', p.title);
     set('detail-summary', p.summary); set('detail-description', p.description);
     var hero = $('#detail-hero-img');
-    var firstImage = p.images && p.images.length ? p.images[0] : null;
+    var projectImages = Array.isArray(p.images) ? p.images : [];
+    var firstImage = projectImages.length ? projectImages[0] : null;
     hero.src = firstImage ? (typeof firstImage === 'string' ? firstImage : firstImage.src) : p.coverImage;
     hero.alt = firstImage && typeof firstImage === 'object' && firstImage.caption ? firstImage.caption : p.title;
+    hero.style.display = firstImage ? '' : 'none';
 
     var box = $('#detail-model');
     show('model-section', !!p.modelUrl);
@@ -105,7 +131,7 @@
     }
 
     var gallery = $('#detail-gallery'); gallery.innerHTML = '';
-    p.images.slice(1).forEach(function (item) {
+    projectImages.slice(1).forEach(function (item) {
       var src = typeof item === 'string' ? item : (item && item.src);
       var caption = typeof item === 'object' && item ? (item.caption || '') : '';
       if (!src) { return; }
@@ -128,7 +154,7 @@
 
       gallery.appendChild(figure);
     });
-    show('gallery-section', p.images.length > 0);
+    show('gallery-section', projectImages.length > 1);
 
     var tech = $('#detail-technologies'); tech.innerHTML = '';
     p.technologies.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; tech.appendChild(li); });
