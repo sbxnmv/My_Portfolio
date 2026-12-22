@@ -44,9 +44,9 @@
   "organizations": [
     {
       "name": "TexnoLab",
-      "logo": "./assets/images/logos/logo-texnolab.png",
-      "link": "",
-      "text": "I took a 6-month electronics engineering course at TexnoLab. After the course I was selected as a mentor, and I now mentor students there."
+      "logo": "./assets/images/logos/logo-texnolab-mascot.png",
+      "link": "https://texnolab.az/sayt/#/",
+      "text": "A hands-on electronics training center where ideas become real projects. I completed its 6-month course and now mentor students there."
     }
   ],
 

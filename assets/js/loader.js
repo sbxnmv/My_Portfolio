@@ -139,14 +139,14 @@
 
     var orgs = list(profile.organizations);
     byId('org-list').innerHTML = orgs.map(function (org) {
-      var link = org.link
-        ? '<p><a href="' + esc(org.link) + '" target="_blank" rel="noopener noreferrer">' + esc(shortUrl(org.link)) + '</a></p>'
-        : '';
-      return '<li class="testimonials-item"><div class="content-card" data-testimonials-item>' +
-        '<figure class="testimonials-avatar-box">' + image(org.logo, org.name, 'width="60" data-testimonials-avatar') + '</figure>' +
-        '<h4 class="h4 testimonials-item-title" data-testimonials-title>' + esc(org.name) + '</h4>' +
-        '<div class="testimonials-text" data-testimonials-text><p>' + esc(org.text) + '</p>' + link + '</div>' +
-        '</div></li>';
+      var tag = org.link ? 'a' : 'div';
+      var attrs = org.link ? ' href="' + esc(org.link) + '" target="_blank" rel="noopener noreferrer"' : '';
+      return '<li class="testimonials-item"><' + tag + ' class="content-card org-card"' + attrs + '>' +
+        '<figure class="org-logo">' + image(org.logo, org.name, 'width="72" height="72"') + '</figure>' +
+        '<h4 class="h4 org-name">' + esc(org.name) + '</h4>' +
+        (org.link ? '<ion-icon class="org-open" name="open-outline"></ion-icon>' : '') +
+        '<p class="org-text">' + esc(org.text) + '</p>' +
+        '</' + tag + '></li>';
     }).join('');
     if (!orgs.length) { byId('org-section').style.display = 'none'; }
   }

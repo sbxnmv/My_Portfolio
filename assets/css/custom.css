@@ -97,39 +97,21 @@
 .photo-viewer img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:8px}
 .photo-close{position:absolute;top:14px;right:20px;font-size:34px;line-height:1;color:#fff;background:none;border:0;cursor:pointer}
 
-/* My Organizations: logo on the left, name and text on the right. */
-.testimonials-item .content-card {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 20px;
-  align-items: center;
-  padding: 20px;
-}
-
-.testimonials-item .testimonials-avatar-box {
-  position: static;
-  transform: none;
-  grid-column: 1;
-  grid-row: 1 / span 2;
-}
-
-.testimonials-item .testimonials-avatar-box img {
-  display: block;
-  width: 64px;
-  height: auto;
-  border-radius: 10px;
-}
-
-.testimonials-item .testimonials-item-title {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0 0 6px;
-}
-
-.testimonials-item .testimonials-text {
-  grid-column: 2;
-  grid-row: 2;
-}
+/* My Organizations: logo overlaps the top edge, the whole card is a link. */
+#org-list { padding-top: 30px; gap: 24px; }
+#org-list .testimonials-item { flex: 0 1 440px; min-width: min(280px, 100%); }
+.org-card { position: relative; display: grid; grid-template-columns: 80px 1fr auto; column-gap: 16px;
+  align-content: start; height: 100%; padding: 16px 22px 20px; background: var(--panel2); border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.22); transition: border-color .2s, transform .2s; }
+a.org-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.org-logo { margin-top: -46px; width: 80px; height: 80px; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+.org-logo img { width: 100%; height: 100%; object-fit: contain; }
+.org-name { align-self: center; }
+.org-open { align-self: center; font-size: 20px; color: var(--muted); }
+a.org-card:hover .org-open { color: var(--gold); }
+.org-text { grid-column: 1 / -1; margin-top: 12px; color: var(--muted); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Show detail and gallery images in full */
 .project-detail-hero img,
