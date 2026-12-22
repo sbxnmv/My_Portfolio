@@ -192,12 +192,11 @@ a.org-card:hover .org-open { color: var(--gold); }
   .project-gallery-grid { grid-template-columns: 1fr; }
 }
 
-/* Sidebar: everything centered */
-.sidebar .contacts-list { gap: 18px; }
-.sidebar .contact-item { flex-direction: column; gap: 6px; text-align: center; }
-.sidebar .contact-info { width: 100%; }
-.sidebar .contact-title { display: block; margin-bottom: 2px; }
-.sidebar .contact-link, .sidebar address { font-size: 13px; overflow-wrap: anywhere; }
+/* Sidebar: icon left, text right */
+.sidebar .contacts-list { gap: 16px; }
+.sidebar .contact-item { flex-direction: row; align-items: center; gap: 14px; text-align: left; }
+.sidebar .contact-info { flex: 1; min-width: 0; }
+.sidebar .contact-link, .sidebar address { font-size: 12.5px; overflow-wrap: anywhere; }
 .sidebar .social-list { justify-content: center; align-items: center; gap: 10px; }
 .sidebar .social-link { display: grid; place-items: center; width: 38px; height: 38px;
   border: 1px solid var(--line); border-radius: 50%; font-size: 19px; transition: color .2s, border-color .2s, transform .2s; }

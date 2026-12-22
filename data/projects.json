@@ -110,21 +110,31 @@
       "SQLite",
       "JSON"
     ],
-    "links": {},
+    "links": {
+      "github": "https://github.com/sbxnmv/DailyTimeTracker"
+    },
     "modelUrl": null,
     "stepFileUrl": null
   },
   {
     "id": "tap-az-scraper",
-    "title": "tap.az Listing Scraper",
+    "title": "Listing Scraper",
     "categoryLabel": "Software",
-    "summary": "A Python tool that collects listings from tap.az.",
-    "description": "A Python tool that collects listings from tap.az by category. It stores them in a database and exports them to Excel.",
-    "coverImage": "./assets/images/placeholder.svg",
-    "images": [],
+    "summary": "A Python app that collects and tracks listings from tap.az.",
+    "description": "Listing Scraper is a Python app that collects listings from tap.az by category and keeps track of how they change over time. It stores ads, price snapshots and events in a SQLite database, fetches detail pages in parallel and detects listings that have been removed. Results can be exported to Excel. It has a Tkinter window and a command-line mode, with options for limits, worker count, delay and resuming the detail step.",
+    "coverImage": "./assets/images/projects/listing-scraper-cover.jpg",
+    "images": [
+      {
+        "src": "./assets/images/projects/listing-scraper-app.png",
+        "caption": "Main window: choose the mode, categories and options, then follow the logs and database stats."
+      }
+    ],
     "technologies": [
       "Python",
-      "Database",
+      "Tkinter",
+      "SQLite",
+      "GraphQL",
+      "Playwright",
       "Excel export"
     ],
     "links": {},
