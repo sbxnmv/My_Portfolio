@@ -83,9 +83,9 @@ main{max-width:1200px;margin:0 auto;padding:16px 16px 90px;display:flex;flex-dir
 .select-item button{width:100%;text-align:left;padding:10px 14px;color:var(--muted)}.select-item button:hover{color:var(--gold)}
 .project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .project-item{display:none}.project-item.active{display:block}
-.project-img{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);margin-bottom:8px}
-.project-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.project-item a:hover img{transform:scale(1.05)}
+/* Project covers: one frame size, the whole image always inside it. */
+.project-img{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#fff;border-radius:var(--r);border:1px solid var(--line);margin-bottom:8px}
+.project-img img{position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;object-position:center}
 .project-item-icon-box{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:rgba(14,42,34,.6);font-size:30px;color:var(--gold);opacity:0;transition:opacity .2s}
 .project-item a:hover .project-item-icon-box{opacity:1}
 .project-title{font-size:16px;font-weight:500}.project-category{color:var(--muted);font-size:13px}
@@ -139,31 +139,3 @@ main{max-width:1200px;margin:0 auto;padding:16px 16px 90px;display:flex;flex-dir
   .service-list{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-
-/* Keep every portfolio cover fully inside the same frame, including square logos. */
-.project-list .project-item .project-img {
-  width: 100%;
-  height: 188px !important;
-  min-height: 188px;
-  aspect-ratio: auto !important;
-  box-sizing: border-box;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: #fff;
-}
-.project-list .project-item .project-img img {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100%;
-  max-height: 100%;
-  padding: 4px;
-  box-sizing: border-box;
-  object-fit: contain !important;
-  object-position: center center !important;
-  transform: none !important;
-}
-.project-list .project-item a:hover .project-img img {
-  transform: none !important;
-}
