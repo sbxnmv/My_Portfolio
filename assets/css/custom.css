@@ -215,3 +215,9 @@ a.org-card:hover .org-open { color: var(--gold); }
 .skill-groups .skill-group { padding: 18px; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; }
 .skill-groups .skill-group-title { color: var(--gold); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .skill-groups .skill-tag { padding: 4px 10px; font-size: 12.5px; border-radius: 20px; }
+
+/* Sidebar: keep the email address on one line */
+@media (min-width: 1024px) { .sidebar { padding-left: 14px; padding-right: 14px; } }
+.sidebar .contact-item { gap: 10px; }
+.sidebar .contact-link { display: block; font-size: 12px; white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 380px) { .sidebar .contact-link { font-size: 11px; } }

@@ -125,7 +125,7 @@
     if (p.modelUrl) {
       box.innerHTML = '';
       var mv = document.createElement('model-viewer');
-      mv.setAttribute('src', p.modelUrl); mv.setAttribute('alt', p.title + ' 3D model');
+      mv.setAttribute('src', p.modelUrl); mv.setAttribute('camera-orbit', '0deg 35deg auto'); mv.setAttribute('alt', p.title + ' 3D model');
       mv.setAttribute('camera-controls', ''); mv.setAttribute('auto-rotate', '');
       box.appendChild(mv);
     }

@@ -18,6 +18,21 @@
     "stepFileUrl": null
   },
   {
+    "id": "texnolab-mentor-project",
+    "title": "My First Project",
+    "categoryLabel": "Electronics",
+    "summary": "A project assigned to mentors by the course (in progress).",
+    "description": "I am currently working on a project that TexnoLab assigned to its mentors. More details will be added here when it is finished.",
+    "coverImage": "./assets/images/placeholder.svg",
+    "images": [],
+    "technologies": [
+      "Electronics"
+    ],
+    "links": {},
+    "modelUrl": "./assets/models/mentor-pcb.glb",
+    "stepFileUrl": null
+  },
+  {
     "id": "learn-english-with-ai",
     "title": "LearnEnglishWithAI",
     "categoryLabel": "Software",
@@ -140,21 +155,6 @@
     "links": {
       "github": "https://github.com/sbxnmv/TapScraper"
     },
-    "modelUrl": null,
-    "stepFileUrl": null
-  },
-  {
-    "id": "texnolab-mentor-project",
-    "title": "TexnoLab Mentor Project",
-    "categoryLabel": "Electronics",
-    "summary": "A project assigned to mentors by the course (in progress).",
-    "description": "I am currently working on a project that TexnoLab assigned to its mentors. More details will be added here when it is finished.",
-    "coverImage": "./assets/images/placeholder.svg",
-    "images": [],
-    "technologies": [
-      "Electronics"
-    ],
-    "links": {},
     "modelUrl": null,
     "stepFileUrl": null
   }
