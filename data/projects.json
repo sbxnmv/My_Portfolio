@@ -21,12 +21,25 @@
     "id": "texnolab-mentor-project",
     "title": "My First Project",
     "categoryLabel": "Electronics",
-    "summary": "A project assigned to mentors by the course (in progress).",
-    "description": "I am currently working on a project that TexnoLab assigned to its mentors. More details will be added here when it is finished.",
-    "coverImage": "./assets/images/placeholder.svg",
-    "images": [],
+    "summary": "A 22-page schematic project combined into one board and built on a 20 × 30 perfboard.",
+    "description": "This project brings the circuits of a 22-page project together on a single board. I laid out the components and connections in EasyEDA and built it on a 20 × 30 cm perforated prototype board. The design includes op-amp stages, logic ICs, LED indicators, a seven-segment display, a relay, a buzzer, push buttons and terminal blocks. Working on it meant planning the placement of many circuits and keeping their wiring organized on one board.",
+    "coverImage": "./assets/images/projects/mentor-pcb-3d.png",
+    "images": [
+      {
+        "src": "./assets/images/projects/mentor-pcb-layout.png",
+        "caption": "Board layout in EasyEDA with component footprints and connections."
+      },
+      {
+        "src": "./assets/images/projects/mentor-pcb-3d.png",
+        "caption": "3D view of the component placement."
+      }
+    ],
     "technologies": [
-      "Electronics"
+      "EasyEDA",
+      "Analog circuits",
+      "Digital logic",
+      "Perfboard prototyping",
+      "Soldering"
     ],
     "links": {},
     "modelUrl": "./assets/models/mentor-pcb.glb",
