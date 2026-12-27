@@ -6,12 +6,23 @@ Personal portfolio website of **Subhan Memmedov**, electronics engineering cours
 
 The site is a responsive portfolio built with HTML, CSS, and JavaScript. It presents my background, resume, and electronics projects.
 
+## Screenshots
+
+### Desktop
+
+![Desktop view](./website-demo-image/desktop.png)
+
+### Mobile
+
+![Mobile view](./website-demo-image/mobile.png)
+
 ## What is inside
 
 - **About, Resume, Portfolio, Blog, and Contact** pages
 - A separate detail page for each project, with images, technology tags, and links
 - An optional 3D model viewer for PCB designs, plus a STEP file download button
 - A layout that works on desktop and mobile
+- An animated circuit board background and interactive LC resonance simulations
 
 ## Built with
 
@@ -36,6 +47,8 @@ All texts of the site are in the `data` folder:
 - `resume.json`: education, experience, skills, and languages
 - `projects.json`: the projects in the Portfolio page (add one block for a new project)
 - `blog.json`: the posts in the Blog page (add one block for a new post)
+
+Simulation pages go into the `simulations` folder.
 
 Images go into the `assets/images` folder.
 
