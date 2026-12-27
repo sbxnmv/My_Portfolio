@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LC Bandpass Filter (1 kHz Catcher) Simulation</title>
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-panel: #0f1626;
+      --bg-panel-2: #0b111e;
+      --border: #1e293b;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --c-low: #f59e0b;     /* 150 Hz - Amber/Orange */
+      --c-mid: #10b981;     /* 1000 Hz - Green */
+      --c-high: #22d3ee;    /* 6000 Hz - Cyan */
+      --c-sum: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(17, 25, 42, 0.96) 0%, rgba(11, 17, 30, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Header */
+    header.panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .formula-box {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-align: right;
+    }
+
+    .formula-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .formula-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #34d399;
+      margin-top: 2px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-chip:hover {
+      border-color: #334155;
+    }
+
+    .toggle-chip input {
+      accent-color: #10b981;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .dot-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .q-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 260px;
+      max-width: 420px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+    }
+
+    .q-label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .q-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #34d399;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #070b14;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+      cursor: pointer;
+    }
+
+    .btn-play {
+      background: #10b981;
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-play:hover {
+      background: #34d399;
+    }
+
+    .btn-play:active {
+      transform: scale(0.97);
+    }
+
+    .btn-play.paused {
+      background: #f59e0b;
+      color: #451a03;
+    }
+
+    /* Main 2-Column Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .formula-box {
+        text-align: left;
+      }
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title .pip {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      background: #060a14;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .circuit-wrap {
+      height: 390px;
+    }
+
+    .scopes-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scope-wrap {
+      height: 162px;
+    }
+
+    .bode-wrap {
+      height: 220px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-card {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+
+    .stat-card strong {
+      font-size: 0.85rem;
+    }
+
+    .footer-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="panel">
+      <div class="brand">
+        <div class="brand-badge">LC</div>
+        <div>
+          <h1>LC Bandpass Filter (1 kHz Catcher) Simulation</h1>
+          <p class="subtitle">
+            Watch in real time how a composite input signal (<span style="color:#f59e0b;font-weight:600">150 Hz</span> + <span style="color:#10b981;font-weight:600">1000 Hz</span> + <span style="color:#22d3ee;font-weight:600">6000 Hz</span>) shunts unwanted frequencies to GND through a parallel LC filter while 1 kHz remains at the output (<span class="mono" style="color:#34d399">V_out</span>).
+          </p>
+        </div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Target Resonance Parameters</div>
+        <div class="formula-val mono">f₀ = 1000 Hz · L ≈ 25.3 mH · C = 1 µF · R = 1 kΩ</div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE CONTROLS -->
+    <section class="panel controls-bar">
+      <div class="toggles">
+        <label class="toggle-chip" style="border-color: rgba(245,158,11,0.45);">
+          <input type="checkbox" id="chkLow" checked />
+          <span class="dot-swatch" style="background:#f59e0b;"></span>
+          <span>Low (150 Hz)</span>
+        </label>
+        <label class="toggle-chip" style="border-color: rgba(16,185,129,0.5);">
+          <input type="checkbox" id="chkMid" checked />
+          <span class="dot-swatch" style="background:#10b981;"></span>
+          <span>Target (1000 Hz)</span>
+        </label>
+        <label class="toggle-chip" style="border-color: rgba(34,211,238,0.45);">
+          <input type="checkbox" id="chkHigh" checked />
+          <span class="dot-swatch" style="background:#22d3ee;"></span>
+          <span>High (6000 Hz)</span>
+        </label>
+      </div>
+
+      <div class="q-control">
+        <span class="q-label">Quality Factor (Q):</span>
+        <input type="range" id="qSlider" min="0.8" max="20" step="0.2" value="6.0" />
+        <span id="qVal" class="q-val mono">6.0</span>
+      </div>
+
+      <button id="btnPlay" class="btn-play" type="button">
+        <span id="playIcon">⏸</span>
+        <span id="playText">Pause</span>
+      </button>
+    </section>
+
+    <!-- MIDDLE SECTION: CIRCUIT DIAGRAM + DUAL OSCILLOSCOPES -->
+    <div class="main-grid">
+
+      <!-- LEFT: LIVE CIRCUIT DIAGRAM (CANVAS) -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="pip"></span>
+            Live Circuit Diagram &amp; Frequency Routing Animation
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="dot-swatch" style="background:#f59e0b;"></span>150 Hz → GND via Inductor</span>
+            <span class="legend-item"><span class="dot-swatch" style="background:#10b981;"></span>1000 Hz → LC Tank &amp; Output</span>
+            <span class="legend-item"><span class="dot-swatch" style="background:#22d3ee;"></span>6000 Hz → GND via Capacitor</span>
+          </div>
+        </div>
+        <div class="canvas-wrap circuit-wrap">
+          <canvas id="circuitCanvas"></canvas>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card" style="border-color: rgba(245,158,11,0.35);">
+            <span style="color:#fcd34d;">150 Hz Pass</span>
+            <strong id="gainLow" class="mono" style="color:#f59e0b;">4.1%</strong>
+          </div>
+          <div class="stat-card" style="border-color: rgba(16,185,129,0.45);">
+            <span style="color:#6ee7b7;">1000 Hz Pass</span>
+            <strong id="gainMid" class="mono" style="color:#10b981;">99.9%</strong>
+          </div>
+          <div class="stat-card" style="border-color: rgba(34,211,238,0.35);">
+            <span style="color:#67e8f9;">6000 Hz Pass</span>
+            <strong id="gainHigh" class="mono" style="color:#22d3ee;">2.8%</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: DUAL LIVE OSCILLOSCOPES -->
+      <div class="scopes-col">
+        <!-- INPUT SIGNAL -->
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="pip" style="background:#cbd5e1;"></span>
+              Input Signal (V<sub>in</sub>) — Composite Wave
+            </div>
+            <span class="mono" style="font-size:0.72rem;color:#94a3b8;">150 Hz + 1000 Hz + 6000 Hz</span>
+          </div>
+          <div class="canvas-wrap scope-wrap">
+            <canvas id="scopeInCanvas"></canvas>
+          </div>
+        </section>
+
+        <!-- OUTPUT SIGNAL -->
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="pip" style="background:#10b981;"></span>
+              Output Signal (V<sub>out</sub>) — Filtered Signal
+            </div>
+            <span id="outSummary" class="mono" style="font-size:0.72rem;color:#34d399;">1 kHz emphasized</span>
+          </div>
+          <div class="canvas-wrap scope-wrap">
+            <canvas id="scopeOutCanvas"></canvas>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- BOTTOM: LOGARITHMIC FREQUENCY RESPONSE (BELL CURVE) -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="pip" style="background:#38bdf8;"></span>
+          Live Frequency Response (Bandpass Bell Curve)
+        </div>
+        <div class="legend">
+          <span class="mono" style="color:#94a3b8;">X: Frequency (50 Hz – 20 kHz, logarithmic) · Y: Pass Ratio (%)</span>
+        </div>
+      </div>
+      <div class="canvas-wrap bode-wrap">
+        <canvas id="bodeCanvas"></canvas>
+      </div>
+      <div class="footer-note">
+        <span><strong>Tip:</strong> Lowering <span style="color:#34d399;">Q</span> widens the bell curve and lets more 150 Hz / 6000 Hz leak to the output. Raising it sharpens the curve so the output becomes nearly a pure <strong>1 kHz sine wave</strong>.</span>
+        <span class="mono" style="color:#64748b;">|H(f)| = 1 / √(1 + Q² · (f/f₀ − f₀/f)²)</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================
+      // CONSTANTS & SIMULATION STATE
+      // =====================================
+      const F_LOW = 150;      // Hz
+      const F_MID = 1000;     // Hz (Resonance target f0)
+      const F_HIGH = 6000;    // Hz
+
+      const state = {
+        lowOn: true,
+        midOn: true,
+        highOn: true,
+        Q: 6.0,
+        playing: true,
+        t: 0,
+        lastTime: performance.now()
+      };
+
+      // English number formatting
+      function fmt(n, dec = 1) {
+        return n.toFixed(dec);
+      }
+
+      // Parallel LC Bandpass Transfer Function H(f)
+      // Magnitude gain |H(f)| and phase angle phi(f) (radians)
+      function getTransfer(f, Q) {
+        const u = (f / F_MID) - (F_MID / f);
+        const x = Q * u;
+        const mag = 1 / Math.sqrt(1 + x * x);
+        const phase = -Math.atan(x);
+        return { mag, phase };
+      }
+
+      // DOM references
+      const chkLow = document.getElementById('chkLow');
+      const chkMid = document.getElementById('chkMid');
+      const chkHigh = document.getElementById('chkHigh');
+      const qSlider = document.getElementById('qSlider');
+      const qVal = document.getElementById('qVal');
+      const btnPlay = document.getElementById('btnPlay');
+      const playIcon = document.getElementById('playIcon');
+      const playText = document.getElementById('playText');
+
+      const gainLowEl = document.getElementById('gainLow');
+      const gainMidEl = document.getElementById('gainMid');
+      const gainHighEl = document.getElementById('gainHigh');
+      const outSummaryEl = document.getElementById('outSummary');
+
+      const circuitCanvas = document.getElementById('circuitCanvas');
+      const scopeInCanvas = document.getElementById('scopeInCanvas');
+      const scopeOutCanvas = document.getElementById('scopeOutCanvas');
+      const bodeCanvas = document.getElementById('bodeCanvas');
+
+      const circuitCtx = circuitCanvas.getContext('2d');
+      const scopeInCtx = scopeInCanvas.getContext('2d');
+      const scopeOutCtx = scopeOutCanvas.getContext('2d');
+      const bodeCtx = bodeCanvas.getContext('2d');
+
+      let sizes = {
+        circuit: { w: 700, h: 390 },
+        scopeIn: { w: 480, h: 162 },
+        scopeOut: { w: 480, h: 162 },
+        bode: { w: 1200, h: 220 }
+      };
+
+      function fitCanvas(canvas, ctx) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(120, Math.floor(rect.width));
+        const h = Math.max(80, Math.floor(rect.height));
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      function handleResize() {
+        sizes.circuit = fitCanvas(circuitCanvas, circuitCtx);
+        sizes.scopeIn = fitCanvas(scopeInCanvas, scopeInCtx);
+        sizes.scopeOut = fitCanvas(scopeOutCanvas, scopeOutCtx);
+        sizes.bode = fitCanvas(bodeCanvas, bodeCtx);
+        drawBode();
+      }
+
+      window.addEventListener('resize', handleResize);
+
+      // =====================================
+      // DRAWING HELPERS
+      // =====================================
+      function samplePolyline(pts, u) {
+        let total = 0;
+        const lens = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+          lens.push(d);
+          total += d;
+        }
+        let target = (((u % 1) + 1) % 1) * total;
+        for (let i = 0; i < lens.length; i++) {
+          if (target <= lens[i] || i === lens.length - 1) {
+            const frac = lens[i] === 0 ? 0 : target / lens[i];
+            return [
+              pts[i][0] + (pts[i + 1][0] - pts[i][0]) * frac,
+              pts[i][1] + (pts[i + 1][1] - pts[i][1]) * frac
+            ];
+          }
+          target -= lens[i];
+        }
+        return pts[0];
+      }
+
+      function drawDot(ctx, x, y, r, color, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 9;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGroundSymbol(ctx, x, y) {
+        ctx.save();
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y + 10);
+        ctx.moveTo(x - 13, y + 10);
+        ctx.lineTo(x + 13, y + 10);
+        ctx.moveTo(x - 8, y + 16);
+        ctx.lineTo(x + 8, y + 16);
+        ctx.moveTo(x - 4, y + 22);
+        ctx.lineTo(x + 4, y + 22);
+        ctx.stroke();
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('GND', x, y + 34);
+        ctx.restore();
+      }
+
+      // =====================================
+      // 1. CIRCUIT DIAGRAM & LIVE CURRENT ANIMATION
+      // =====================================
+      function drawCircuit(t) {
+        const ctx = circuitCtx;
+        const { w, h } = sizes.circuit;
+        ctx.clearRect(0, 0, w, h);
+
+        // Background grid
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 28) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 28) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        // Proportional coordinates
+        const yTop = h * 0.25;
+        const yBot = h * 0.80;
+        const xSrc = w * 0.11;
+        const xRes1 = w * 0.22;
+        const xRes2 = w * 0.34;
+        const xNodeL = w * 0.48;
+        const xNodeC = w * 0.67;
+        const xOut = w * 0.88;
+
+        // Transfer ratios
+        const hLow = getTransfer(F_LOW, state.Q);
+        const hMid = getTransfer(F_MID, state.Q);
+        const hHigh = getTransfer(F_HIGH, state.Q);
+
+        // Wires
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 3.5;
+
+        // Top main rail
+        ctx.beginPath();
+        ctx.moveTo(xSrc, yTop + 42);
+        ctx.lineTo(xSrc, yTop);
+        ctx.lineTo(xRes1, yTop);
+        ctx.moveTo(xRes2, yTop);
+        ctx.lineTo(xNodeC, yTop);
+        ctx.stroke();
+
+        // Output rail (V_out)
+        ctx.save();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(xNodeC, yTop);
+        ctx.lineTo(xOut - 34, yTop);
+        ctx.stroke();
+        ctx.restore();
+
+        // Inductor branch
+        const coilTop = yTop + 48;
+        const coilBot = yBot - 42;
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(xNodeL, yTop);
+        ctx.lineTo(xNodeL, coilTop);
+        ctx.moveTo(xNodeL, coilBot);
+        ctx.lineTo(xNodeL, yBot);
+        ctx.stroke();
+
+        // Capacitor branch
+        const capMid = (yTop + yBot) / 2;
+        const capGap = 13;
+        ctx.beginPath();
+        ctx.moveTo(xNodeC, yTop);
+        ctx.lineTo(xNodeC, capMid - capGap);
+        ctx.moveTo(xNodeC, capMid + capGap);
+        ctx.lineTo(xNodeC, yBot);
+        ctx.stroke();
+
+        // Bottom GND rail
+        ctx.beginPath();
+        ctx.moveTo(xSrc, yTop + 114);
+        ctx.lineTo(xSrc, yBot);
+        ctx.lineTo(xNodeC, yBot);
+        ctx.stroke();
+
+        // Nodes
+        const nodes = [[xNodeL, yTop, '#10b981'], [xNodeC, yTop, '#10b981'], [xNodeL, yBot, '#64748b'], [xNodeC, yBot, '#64748b']];
+        nodes.forEach(([nx, ny, col]) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Resonance LC loop highlight (when 1 kHz is active)
+        if (state.midOn) {
+          const cxMid = (xNodeL + xNodeC) / 2;
+          const cyMid = (yTop + yBot) / 2;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.28)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.ellipse(cxMid, cyMid, (xNodeC - xNodeL) * 0.34, (yBot - yTop) * 0.33, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.9)';
+          ctx.font = '700 22px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('↻', cxMid, cyMid + 4);
+          ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText('1 kHz TANK', cxMid, cyMid + 21);
+          ctx.restore();
+        }
+
+        // ---- LIVE CURRENT PARTICLES (DOTS) ----
+        // 1) Mixed currents entering from source to node
+        const pathIn = [[xSrc, yTop + 42], [xSrc, yTop], [xNodeL, yTop]];
+        // 2) Low frequency shunting to GND via inductor (150 Hz)
+        const pathLow = [[xNodeL, yTop], [xNodeL, yBot]];
+        // 3) High frequency shunting to GND via capacitor (6000 Hz)
+        const pathHigh = [[xNodeL, yTop], [xNodeC, yTop], [xNodeC, yBot]];
+        // 4) LC tank circulation (1000 Hz)
+        const pathTank = [[xNodeL, yTop], [xNodeC, yTop], [xNodeC, yBot], [xNodeL, yBot], [xNodeL, yTop]];
+        // 5) Output path to right (1000 Hz, plus Q-dependent leakage)
+        const pathOut = [[xNodeC, yTop], [xOut - 34, yTop]];
+
+        // Low frequency (150 Hz - Amber)
+        if (state.lowOn) {
+          for (let i = 0; i < 4; i++) {
+            const [px, py] = samplePolyline(pathIn, t * 0.35 + i / 4);
+            drawDot(ctx, px, py, 3.8, '#f59e0b', 0.9);
+          }
+          for (let i = 0; i < 5; i++) {
+            const [px, py] = samplePolyline(pathLow, t * 0.55 + i / 5);
+            drawDot(ctx, px, py, 4.3, '#f59e0b', 0.95);
+          }
+          if (hLow.mag > 0.08) {
+            const [ox, oy] = samplePolyline(pathOut, t * 0.45);
+            drawDot(ctx, ox, oy, 3.0, '#f59e0b', Math.min(0.85, hLow.mag * 1.4));
+          }
+        }
+
+        // High frequency (6000 Hz - Cyan)
+        if (state.highOn) {
+          for (let i = 0; i < 4; i++) {
+            const [px, py] = samplePolyline(pathIn, t * 0.85 + i / 4);
+            drawDot(ctx, px, py, 3.6, '#22d3ee', 0.9);
+          }
+          for (let i = 0; i < 6; i++) {
+            const [px, py] = samplePolyline(pathHigh, t * 1.05 + i / 6);
+            drawDot(ctx, px, py, 4.1, '#22d3ee', 0.95);
+          }
+          if (hHigh.mag > 0.08) {
+            const [ox, oy] = samplePolyline(pathOut, t * 0.95 + 0.3);
+            drawDot(ctx, ox, oy, 3.0, '#22d3ee', Math.min(0.85, hHigh.mag * 1.4));
+          }
+        }
+
+        // Target frequency (1000 Hz - Green)
+        if (state.midOn) {
+          const osc = Math.sin(t * 2.2) * 0.25;
+          for (let i = 0; i < 8; i++) {
+            const [px, py] = samplePolyline(pathTank, osc + i / 8);
+            drawDot(ctx, px, py, 4.4, '#10b981', 0.95);
+          }
+          for (let i = 0; i < 4; i++) {
+            const [px, py] = samplePolyline(pathOut, t * 0.6 + i / 4);
+            drawDot(ctx, px, py, 4.6, '#34d399', 1.0);
+          }
+        }
+
+        // ---- COMPONENTS ----
+        // 1. Composite Signal Source
+        const srcY = yTop + 78;
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(xSrc, srcY, 35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Composite wave icon inside source
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        for (let i = -22; i <= 22; i++) {
+          const ph = (i / 22) * Math.PI * 2;
+          let yv = 0;
+          if (state.lowOn) yv += Math.sin(ph * 0.5 + t * 2) * 6;
+          if (state.midOn) yv += Math.sin(ph * 1.5 + t * 4) * 7;
+          if (state.highOn) yv += Math.sin(ph * 3.5 + t * 7) * 4;
+          if (i === -22) ctx.moveTo(xSrc + i, srcY - yv);
+          else ctx.lineTo(xSrc + i, srcY - yv);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '700 11.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Composite', xSrc, srcY + 52);
+        ctx.fillText('Signal Source', xSrc, srcY + 66);
+
+        // 2. Series 1 kΩ Resistor
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(xRes1, yTop - 16, xRes2 - xRes1, 32, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('1 kΩ', (xRes1 + xRes2) / 2, yTop + 4);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 10px sans-serif';
+        ctx.fillText('Series Buffer', (xRes1 + xRes2) / 2, yTop - 24);
+
+        // 3. Inductor (L ≈ 25.3 mH)
+        const loops = 5;
+        const loopH = (coilBot - coilTop) / loops;
+        ctx.save();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let i = 0; i < loops; i++) {
+          const ly = coilTop + i * loopH;
+          ctx.moveTo(xNodeL, ly);
+          ctx.bezierCurveTo(xNodeL + 24, ly, xNodeL + 24, ly + loopH, xNodeL, ly + loopH);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 12.5px sans-serif';
+        ctx.fillText('Inductor (L ≈ 25.3 mH)', xNodeL - 18, capMid - 14);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '600 10.5px sans-serif';
+        ctx.fillText('Low frequencies (150 Hz)', xNodeL - 18, capMid + 3);
+        ctx.fillText('shunt to GND here', xNodeL - 18, capMid + 17);
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText('(X_L small)', xNodeL - 18, capMid + 32);
+
+        // 4. Capacitor (C = 1 µF)
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(xNodeC - 28, capMid - capGap);
+        ctx.lineTo(xNodeC + 28, capMid - capGap);
+        ctx.moveTo(xNodeC - 28, capMid + capGap);
+        ctx.lineTo(xNodeC + 28, capMid + capGap);
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '700 12.5px sans-serif';
+        ctx.fillText('Capacitor (C = 1 µF)', xNodeC + 36, capMid - 14);
+        ctx.fillStyle = '#a5f3fc';
+        ctx.font = '600 10.5px sans-serif';
+        ctx.fillText('High frequencies (6000 Hz)', xNodeC + 36, capMid + 3);
+        ctx.fillText('shunt to GND here', xNodeC + 36, capMid + 17);
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText('(X_C small)', xNodeC + 36, capMid + 32);
+
+        // 5. Output Box (V_out)
+        ctx.fillStyle = '#022c22';
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(xOut - 34, yTop - 28, 92, 56, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('V_out', xOut + 12, yTop - 5);
+        ctx.fillStyle = '#a7f3d0';
+        ctx.font = '600 10px sans-serif';
+        ctx.fillText('1 kHz (Resonance)', xOut + 12, yTop + 12);
+
+        // GND Symbol
+        drawGroundSymbol(ctx, (xNodeL + xNodeC) / 2, yBot);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(xNodeL, yBot);
+        ctx.lineTo(xNodeC, yBot);
+        ctx.stroke();
+      }
+
+      // =====================================
+      // 2. OSCILLOSCOPES (INPUT & OUTPUT)
+      // =====================================
+      function drawScope(ctx, size, t, isOutput) {
+        const { w, h } = size;
+        ctx.clearRect(0, 0, w, h);
+
+        const midY = h / 2;
+        const ampScale = h * 0.17; // Prevent sum of 3 waves from clipping
+
+        // Grid
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.65)';
+        ctx.lineWidth = 1;
+        for (let i = 1; i < 6; i++) {
+          const x = (i / 6) * w;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+        ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+
+        // ~6 ms time window (6 full cycles at 1 kHz)
+        const windowSec = 0.006;
+        const hLow = getTransfer(F_LOW, state.Q);
+        const hMid = getTransfer(F_MID, state.Q);
+        const hHigh = getTransfer(F_HIGH, state.Q);
+
+        const gL = isOutput ? hLow.mag : 1;
+        const pL = isOutput ? hLow.phase : 0;
+        const gM = isOutput ? hMid.mag : 1;
+        const pM = isOutput ? hMid.phase : 0;
+        const gH = isOutput ? hHigh.mag : 1;
+        const pH = isOutput ? hHigh.phase : 0;
+
+        // Optional faint component traces
+        const steps = 280;
+        function plotSingle(freq, gain, phase, color, alpha, lw) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lw;
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const x = (i / steps) * w;
+            const tau = (i / steps) * windowSec + t * 0.0012;
+            const y = midY - Math.sin(2 * Math.PI * freq * tau + phase) * gain * ampScale * (isOutput ? 1.85 : 1.0);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (!isOutput) {
+          if (state.lowOn) plotSingle(F_LOW, 1, 0, '#f59e0b', 0.35, 1.3);
+          if (state.midOn) plotSingle(F_MID, 1, 0, '#10b981', 0.35, 1.3);
+          if (state.highOn) plotSingle(F_HIGH, 1, 0, '#22d3ee', 0.30, 1.2);
+        }
+
+        // Composite Waveform
+        ctx.save();
+        ctx.strokeStyle = isOutput ? '#10b981' : '#e2e8f0';
+        ctx.lineWidth = isOutput ? 2.6 : 2.2;
+        if (isOutput) {
+          ctx.shadowColor = '#10b981';
+          ctx.shadowBlur = 7;
+        }
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const x = (i / steps) * w;
+          const tau = (i / steps) * windowSec + t * 0.0012;
+          let sum = 0;
+          if (state.lowOn) sum += Math.sin(2 * Math.PI * F_LOW * tau + pL) * gL;
+          if (state.midOn) sum += Math.sin(2 * Math.PI * F_MID * tau + pM) * gM;
+          if (state.highOn) sum += Math.sin(2 * Math.PI * F_HIGH * tau + pH) * gH;
+          const y = midY - sum * ampScale * (isOutput ? 1.85 : 1.0);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Corner Label
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(isOutput ? 'CH2 · V_out (Filter Output)' : 'CH1 · V_in (Composite Input)', 10, 16);
+      }
+
+      // =====================================
+      // 3. FREQUENCY RESPONSE (BELL CURVE - LOG X)
+      // =====================================
+      function drawBode() {
+        const ctx = bodeCtx;
+        const { w, h } = sizes.bode;
+        ctx.clearRect(0, 0, w, h);
+
+        const pad = { l: 48, r: 24, t: 20, b: 32 };
+        const pw = w - pad.l - pad.r;
+        const ph = h - pad.t - pad.b;
+
+        const fMin = 50;
+        const fMax = 20000;
+        const logMin = Math.log10(fMin);
+        const logMax = Math.log10(fMax);
+
+        function fToX(f) {
+          return pad.l + ((Math.log10(f) - logMin) / (logMax - logMin)) * pw;
+        }
+        function gToY(g) {
+          return pad.t + ph - g * ph;
+        }
+
+        // Y-axis grid (%)
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.7)';
+        ctx.lineWidth = 1;
+        ctx.font = '10px ui-monospace, monospace';
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'right';
+        [0, 0.25, 0.5, 0.75, 1.0].forEach(val => {
+          const y = gToY(val);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillText(`${Math.round(val * 100)}%`, pad.l - 8, y + 3);
+        });
+
+        // X-axis logarithmic lines
+        const ticks = [50, 100, 150, 300, 500, 1000, 2000, 4000, 6000, 10000, 20000];
+        ctx.textAlign = 'center';
+        ticks.forEach(f => {
+          const x = fToX(f);
+          ctx.beginPath();
+          ctx.strokeStyle = f === 1000 ? 'rgba(16, 185, 129, 0.35)' : 'rgba(30, 41, 59, 0.55)';
+          ctx.moveTo(x, pad.t);
+          ctx.lineTo(x, pad.t + ph);
+          ctx.stroke();
+          ctx.fillStyle = f === 1000 ? '#34d399' : '#64748b';
+          ctx.fillText(f >= 1000 ? `${f / 1000}k` : `${f}`, x, h - 10);
+        });
+
+        // Filled Bell Curve
+        const N = 260;
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const f = Math.pow(10, logMin + (i / N) * (logMax - logMin));
+          const { mag } = getTransfer(f, state.Q);
+          const x = fToX(f);
+          const y = gToY(mag);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        // Area fill
+        ctx.lineTo(pad.l + pw, pad.t + ph);
+        ctx.lineTo(pad.l, pad.t + ph);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
+        grad.addColorStop(0, 'rgba(16, 185, 129, 0.30)');
+        grad.addColorStop(1, 'rgba(16, 185, 129, 0.02)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // 3 Critical Frequency Markers (150 Hz, 1000 Hz, 6000 Hz)
+        const markers = [
+          { f: F_LOW, color: '#f59e0b', label: '150 Hz', active: state.lowOn },
+          { f: F_MID, color: '#10b981', label: '1000 Hz (f₀)', active: state.midOn },
+          { f: F_HIGH, color: '#22d3ee', label: '6000 Hz', active: state.highOn }
+        ];
+
+        markers.forEach(m => {
+          const { mag } = getTransfer(m.f, state.Q);
+          const x = fToX(m.f);
+          const y = gToY(mag);
+
+          ctx.save();
+          ctx.globalAlpha = m.active ? 1 : 0.35;
+          ctx.strokeStyle = m.color;
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(x, pad.t + ph);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = m.color;
+          ctx.beginPath();
+          ctx.arc(x, y, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#070b14';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = '700 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = m.color;
+          const labelY = Math.max(pad.t + 12, y - 12);
+          ctx.fillText(`${m.label} (${fmt(mag * 100, 1)}%)`, x, labelY);
+          ctx.restore();
+        });
+      }
+
+      // Update statistics
+      function updateStats() {
+        const gL = getTransfer(F_LOW, state.Q).mag * 100;
+        const gM = getTransfer(F_MID, state.Q).mag * 100;
+        const gH = getTransfer(F_HIGH, state.Q).mag * 100;
+
+        gainLowEl.textContent = `${fmt(gL, 1)}%`;
+        gainMidEl.textContent = `${fmt(gM, 1)}%`;
+        gainHighEl.textContent = `${fmt(gH, 1)}%`;
+        qVal.textContent = fmt(state.Q, 1);
+
+        if (state.Q >= 8) {
+          outSummaryEl.textContent = 'Very sharp filter — mostly 1 kHz';
+        } else if (state.Q >= 3) {
+          outSummaryEl.textContent = 'Balanced filter — 1 kHz emphasized';
+        } else {
+          outSummaryEl.textContent = 'Broad filter — sideband leakage present';
+        }
+      }
+
+      // =====================================
+      // MAIN LOOP & EVENT LISTENERS
+      // =====================================
+      function animate(now) {
+        const dt = Math.min((now - state.lastTime) / 1000, 0.05);
+        state.lastTime = now;
+
+        if (state.playing) {
+          state.t += dt;
+        }
+
+        drawCircuit(state.t);
+        drawScope(scopeInCtx, sizes.scopeIn, state.t, false);
+        drawScope(scopeOutCtx, sizes.scopeOut, state.t, true);
+
+        requestAnimationFrame(animate);
+      }
+
+      chkLow.addEventListener('change', () => { state.lowOn = chkLow.checked; drawBode(); });
+      chkMid.addEventListener('change', () => { state.midOn = chkMid.checked; drawBode(); });
+      chkHigh.addEventListener('change', () => { state.highOn = chkHigh.checked; drawBode(); });
+
+      qSlider.addEventListener('input', () => {
+        state.Q = parseFloat(qSlider.value);
+        updateStats();
+        drawBode();
+      });
+
+      btnPlay.addEventListener('click', () => {
+        state.playing = !state.playing;
+        btnPlay.classList.toggle('paused', !state.playing);
+        playIcon.textContent = state.playing ? '⏸' : '▶';
+        playText.textContent = state.playing ? 'Pause' : 'Play';
+      });
+
+      window.addEventListener('load', () => {
+        handleResize();
+        updateStats();
+        state.lastTime = performance.now();
+        requestAnimationFrame(animate);
+      });
+    })();
+  </script>
+</body>
+</html>

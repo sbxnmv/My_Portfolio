@@ -1,5 +1,22 @@
 [
   {
+    "id": "resonance-simulations",
+    "title": "Resonance Simulations",
+    "categoryLabel": "Simulations",
+    "summary": "Interactive animations that show how LC resonance works.",
+    "description": "Two interactive simulations. The first shows parallel LC resonance and how it can be used to measure inductance. The second shows how an LC band-pass filter responds to different frequencies.",
+    "coverImage": "./assets/images/projects/resonance-cover.svg",
+    "images": [],
+    "simulations": [
+      { "title": "Parallel LC resonance", "src": "./simulations/lc-resonance.html" },
+      { "title": "Different frequencies (band-pass)", "src": "./simulations/lc-bandpass.html" }
+    ],
+    "technologies": ["HTML", "JavaScript", "Canvas", "LC circuits"],
+    "links": {},
+    "modelUrl": null,
+    "stepFileUrl": null
+  },
+  {
     "id": "led-boost-converter",
     "title": "LED Boost Converter (XL6008E1)",
     "categoryLabel": "Electronics",

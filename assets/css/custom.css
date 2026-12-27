@@ -268,3 +268,11 @@ body{background:transparent;--accent:#d8a93b}
   .navbar{border-radius:0 20px 0 16px}
 }
 @media (prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+
+/* live simulations */
+#sim-section{margin:24px 0}
+.sim-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sim-tabs button{padding:9px 16px;border:1px solid var(--line);border-radius:20px;font-size:13px}
+.sim-tabs button.active{background:var(--gold);border-color:var(--gold);color:#0e2a22;font-weight:500}
+.sim-frame{display:block;width:100%;height:80vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#0b1120}
+.sim-open{display:inline-block;margin-top:10px;color:var(--gold);font-size:14px}

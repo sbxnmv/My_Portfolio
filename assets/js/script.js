@@ -8,6 +8,7 @@
 
   function showPage(name) {
     current = name;
+    var sim = $('#sim-section'); if (sim) { sim.remove(); }
     detail.classList.remove('active');
     pages.forEach(function (p) { p.classList.toggle('active', p.dataset.page === name); });
     navLinks.forEach(function (b) { b.classList.toggle('active', b.textContent.trim().toLowerCase() === name); });
@@ -128,6 +129,28 @@
       mv.setAttribute('src', p.modelUrl); mv.setAttribute('camera-orbit', '0deg 35deg auto'); mv.setAttribute('alt', p.title + ' 3D model');
       mv.setAttribute('camera-controls', ''); mv.setAttribute('auto-rotate', '');
       box.appendChild(mv);
+    }
+
+    // live simulations: tabs + the page itself inside a frame
+    var oldSim = $('#sim-section'); if (oldSim) { oldSim.remove(); }
+    var sims = p.simulations || [];
+    if (sims.length) {
+      var sec = document.createElement('section');
+      sec.id = 'sim-section'; sec.className = 'project-detail-section';
+      sec.innerHTML = '<div class="sim-tabs"></div><iframe class="sim-frame" allowfullscreen></iframe><a class="sim-open" target="_blank" rel="noopener">Open full screen</a>';
+      var frame = $('iframe', sec), open = $('.sim-open', sec);
+      var pick = function (i) {
+        frame.src = sims[i].src; frame.title = sims[i].title; open.href = sims[i].src;
+        $$('button', sec).forEach(function (b, j) { b.classList.toggle('active', i === j); });
+      };
+      sims.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = s.title;
+        b.addEventListener('click', function () { pick(i); });
+        $('.sim-tabs', sec).appendChild(b);
+      });
+      pick(0);
+      detail.insertBefore(sec, $('#about-section'));
     }
 
     var gallery = $('#detail-gallery'); gallery.innerHTML = '';

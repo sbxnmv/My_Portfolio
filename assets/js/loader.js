@@ -226,6 +226,7 @@
       images: list(project.images),
       technologies: list(project.technologies),
       links: project.links || {},
+      simulations: list(project.simulations),
       modelUrl: project.modelUrl || null,
       stepFileUrl: project.stepFileUrl || null
     };
