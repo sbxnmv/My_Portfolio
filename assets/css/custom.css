@@ -221,3 +221,50 @@ a.org-card:hover .org-open { color: var(--gold); }
 .sidebar .contact-item { gap: 10px; }
 .sidebar .contact-link { display: block; font-size: 12px; white-space: nowrap; overflow-wrap: normal; }
 @media (max-width: 380px) { .sidebar .contact-link { font-size: 11px; } }
+
+/* ===== Motion & depth layer ===== */
+html{background:#081c16}
+body{background:transparent;--accent:#d8a93b}
+#fx-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#fx-bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);z-index:30;background:linear-gradient(90deg,var(--gold),#6ff0c2)}
+
+.sidebar,.main-content>article{background:rgba(19,48,37,.88);border-color:rgba(111,240,194,.16);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.main-content>article.active,#project-detail-page.active{animation:fx-page .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fx-page{from{opacity:0;transform:translateY(22px) scale(.985)}}
+
+.article-title{border:0;position:relative}
+.article-title::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),#6ff0c2,var(--gold));background-size:200%;animation:fx-flow 3s linear infinite}
+@keyframes fx-flow{to{background-position:200%}}
+
+.avatar-box{border:3px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--fx-a,0deg),var(--gold),#6ff0c2,var(--panel),var(--gold)) border-box;animation:fx-spin 5s linear infinite;transition:scale .3s}
+.avatar-box img{border-radius:50%}
+.avatar-box:hover{scale:1.06}
+@property --fx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes fx-spin{to{--fx-a:360deg}}
+
+.navbar{background:rgba(14,42,34,.95)}
+.navbar-link{transition:color .25s,background .25s;border-radius:12px}
+.navbar-link:hover{color:var(--silk);background:rgba(111,240,194,.09)}
+.navbar-link.active{background:rgba(216,169,59,.14);box-shadow:none}
+
+/* cursor spotlight on cards */
+.fx-card{position:relative;transition:transform .25s ease-out,border-color .25s,box-shadow .25s}
+.fx-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(111,240,194,.16),transparent 70%)}
+.fx-card:hover{border-color:var(--gold);box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.fx-card:hover::after{opacity:1}
+
+.project-list a{display:block;padding:10px;border:1px solid transparent;border-radius:16px}
+.project-img{border-radius:12px}
+.project-img img{transition:transform .5s ease}
+.project-list a:hover img{transform:scale(1.07)}
+.skill-tag,.tech-tags-list li{transition:transform .2s,background .2s,color .2s}
+.skill-tag:hover,.tech-tags-list li:hover{transform:translateY(-3px);background:var(--gold);color:#0e2a22}
+.timeline-item::before{box-shadow:0 0 0 0 rgba(216,169,59,.7);animation:fx-pulse 2s infinite}
+@keyframes fx-pulse{to{box-shadow:0 0 0 10px rgba(216,169,59,0)}}
+.form-btn{transition:transform .2s,box-shadow .2s}
+.form-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(216,169,59,.35)}
+
+@media (min-width:1024px){
+  .navbar{border-radius:0 20px 0 16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
