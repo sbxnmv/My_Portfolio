@@ -17,18 +17,28 @@
     "stepFileUrl": null
   },
   {
-    "id": "led-boost-converter",
-    "title": "LED Boost Converter (XL6008E1)",
+    "id": "plc-board",
+    "title": "PLC Board (STM32F103)",
     "categoryLabel": "Electronics",
-    "summary": "A boost converter circuit that drives 6 LEDs from a 12 V input.",
-    "description": "I studied the schematic and the PCB of a boost converter built around the XL6008E1. The circuit takes 12 V and powers 6 LEDs. I reviewed the schematic and the PCB, including the output side of the design.",
-    "coverImage": "./assets/images/placeholder.svg",
-    "images": [],
+    "summary": "A PLC board with relay outputs and its schematic in EasyEDA.",
+    "description": "A PLC board built around the STM32F103VCT6 microcontroller, shown with its EasyEDA schematic. The schematic is divided into blocks: power input and protection, 5 V and 3.3 V regulators, the microcontroller, opto-isolated digital inputs, analog inputs, relay outputs driven by ULN2003, RS232 and RS485 communication, and EEPROM memory.",
+    "coverImage": "./assets/images/projects/plc-board.jpg",
+    "images": [
+      {
+        "src": "./assets/images/projects/plc-board.jpg",
+        "caption": "Top view of the PLC board."
+      },
+      {
+        "src": "./assets/images/projects/plc-schematic.svg",
+        "caption": "Schematic in EasyEDA. Click to open, then click again to zoom in."
+      }
+    ],
     "technologies": [
       "EasyEDA",
-      "XL6008E1",
-      "Boost converter",
-      "PCB review"
+      "STM32F103",
+      "Relay outputs",
+      "Opto-isolation",
+      "RS232 / RS485"
     ],
     "links": {},
     "modelUrl": null,
@@ -100,23 +110,6 @@
     "links": {
       "github": "https://github.com/sbxnmv/LearnEnglishWithAI"
     },
-    "modelUrl": null,
-    "stepFileUrl": null
-  },
-  {
-    "id": "vocabulary-learning-app",
-    "title": "Vocabulary Learning App",
-    "categoryLabel": "Software",
-    "summary": "A desktop app for learning English and German words.",
-    "description": "A desktop app for learning English and German vocabulary. It is written in Python with a tkinter window and uses Firebase.",
-    "coverImage": "./assets/images/placeholder.svg",
-    "images": [],
-    "technologies": [
-      "Python",
-      "tkinter",
-      "Firebase"
-    ],
-    "links": {},
     "modelUrl": null,
     "stepFileUrl": null
   },
